@@ -2,7 +2,7 @@
 
 ## 한국어
 
-공식 Modding Toolchain이 설정된 Cities: Skylines II 개발 환경이 필요합니다. 빌드 기준은 게임 1.6.2f1이며 공개 호환 표기는 1.6.*입니다. 게임/Unity DLL과 사용자 세이브·인증 정보는 저장소에 포함하지 않습니다.
+공식 Modding Toolchain이 설정된 Cities: Skylines II 개발 환경이 필요합니다. 빌드 기준은 게임 1.7.0f1이며 공개 호환 표기는 1.7.*입니다. 게임/Unity DLL과 사용자 세이브·인증 정보는 저장소에 포함하지 않습니다.
 
 1. 게임 옵션에서 공식 Modding Toolchain을 설치하고 해당 환경 변수를 사용할 수 있는 터미널을 엽니다.
 2. 저장소 루트에서 빌드와 UI 검사를 실행합니다.
@@ -38,7 +38,7 @@ foreach ($project in $testProjects) {
 }
 ```
 
-visibility-tests는 1.6.2f1 네이티브 숨김 쿼리 동작을 모형으로 재현하고 실제 보호 코드를 연결합니다. performance-tests와 preview-tests도 ECS 모형을 사용합니다. 이 검사는 게임 렌더러, 실제 FPS 또는 세이브 재로드의 인게임 검증을 대신하지 않습니다.
+visibility-tests는 1.7.0f1 네이티브 숨김 쿼리 동작을 모형으로 재현하고 실제 보호 코드를 연결합니다. performance-tests와 preview-tests도 ECS 모형을 사용합니다. 이 검사는 게임 렌더러, 실제 FPS 또는 세이브 재로드의 인게임 검증을 대신하지 않습니다.
 
 ## English
 

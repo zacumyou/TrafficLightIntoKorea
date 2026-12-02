@@ -1,4 +1,4 @@
-# Traffic Light Into Korea — 2.3.71
+# Traffic Light Into Korea — 2.3.72
 
 ## 지원 언어 · Supported languages (22)
 
@@ -12,7 +12,7 @@ Deutsch · Español · Français · Português (Brasil) · Русский · Kis
 
 The mod follows your game language. Choose **General → Mod language** to switch.
 
-Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 모드입니다. 이 저장소는 Paradox Mods에 공개한 **2.3.71**의 소스, UI 리소스 및 회귀 테스트를 제공합니다.
+Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 모드입니다. 이 저장소는 Paradox Mods에 공개한 **2.3.72**의 소스, UI 리소스 및 회귀 테스트를 제공합니다.
 
 - [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows)
 - [필수 신호등·표지판 에셋 팩](https://mods.paradoxplaza.com/mods/159257/Windows)
@@ -54,11 +54,11 @@ Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 �
 
 ## 검증 범위
 
-게임 1.6.2f1 SDK 빌드와 자동 회귀 검사를 통과했습니다. 숨김 보호 19개, 복원 스캐너 24개, 비활성 보관·저장 8개를 비롯해 배치·미리보기·신호 상태·UI 검사를 포함합니다. 테스트 하네스의 작업량 감소는 실제 게임 FPS 개선율을 뜻하지 않습니다. 이번 버전의 인게임 성능과 모든 모드 조합은 아직 검증하지 않았습니다.
+게임 1.7.0f1 SDK 빌드와 자동 회귀 검사를 통과했습니다. 숨김 보호 19개, 복원 스캐너 24개, 비활성 보관·저장 8개를 비롯해 배치·미리보기·신호 상태·UI 검사를 포함합니다. 테스트 하네스의 작업량 감소는 실제 게임 FPS 개선율을 뜻하지 않습니다. 이번 버전의 인게임 성능과 모든 모드 조합은 아직 검증하지 않았습니다.
 
 ## English
 
-This repository contains the source, UI resources and regression tests for **Traffic Light Into Korea 2.3.71**, published on [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows). The [asset pack](https://mods.paradoxplaza.com/mods/159257/Windows) is required.
+This repository contains the source, UI resources and regression tests for **Traffic Light Into Korea 2.3.72**, published on [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows). The [asset pack](https://mods.paradoxplaza.com/mods/159257/Windows) is required.
 
 Apply Korean visuals per junction or city-wide, edit individual signals and signs, and place linked duplicates with a cursor inside a 60m radius. Duplicate rotation supports ±90 degrees. The mod follows native signal states and does not change traffic permissions or signal timing.
 
