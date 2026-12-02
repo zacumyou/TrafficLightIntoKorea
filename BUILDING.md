@@ -1,4 +1,4 @@
-# Building Traffic Light Into Korea 2.3.40
+# Building Traffic Light Into Korea
 
 ## 한국어
 

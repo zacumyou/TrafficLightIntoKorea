@@ -1,3 +1,13 @@
+# 2.3.71
+
+- 모드 설정과 신호등 편집 도구를 22개 언어로 사용할 수 있습니다. 기본값은 게임 언어입니다. 다른 언어를 쓰려면 모드 설정의 ‘일반 → 모드 언어’에서 선택하세요.
+- 도로 → 유지보수에 점멸등 배치 도구를 추가했습니다. 해당 점멸등 에셋을 설치하면 세 가지 점멸 방식 중 하나를 골라 배치하고, 우클릭 드래그로 방향을 맞출 수 있습니다. 배치한 뒤에도 위치와 높이를 조절하거나 표지판과 부착물을 바꿀 수 있습니다.
+- 신호등이 많은 도시에서 개별 신호등을 찾고 편집할 때 반복하던 작업을 줄였습니다.
+
+- Use the mod settings and signal editing tools in 22 languages. The mod follows your game language by default. To choose another, open the mod settings and select General → Mod language.
+- Place flashing warning lights from Roads → Maintenance. With the matching warning-light assets installed, choose from three flash patterns and drag with the right mouse button to aim the light. After placing it, you can adjust its position and height or change its signs and accessories.
+- Reduced the work needed to find and edit individual signals in cities with many traffic lights.
+
 # 2.3.70
 
 고속도로 분기점에 신호등이 자동 생성되는 문제를 수정했습니다.

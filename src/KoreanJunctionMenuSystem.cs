@@ -11,7 +11,7 @@ public partial class KoreanJunctionMenuSystem:GameSystemBase {
    string directory=System.IO.Path.GetDirectoryName(location);
    Game.SceneFlow.GameManager.instance.userInterface.view.uiSystem.AddHostLocation("tlk",directory,false);
    ui.m_Icon="coui://tlk/KoreanJunction.svg";
-   if(ps.AddPrefab(tool)){var edit=ScriptableObject.CreateInstance<IndividualSignalToolPrefab>();edit.name="CSKRIndividualSignalTool";var editUI=edit.AddComponent<UIObject>();editUI.m_Group=original.m_Group;editUI.m_Priority=original.m_Priority+2;editUI.m_Icon="coui://tlk/IndividualSignal.svg";if(!ps.AddPrefab(edit))UnityEngine.Object.Destroy(edit);_done=true;RuntimeDiagnostics.Event("junction-menu registered next to "+p.name+" group="+original.m_Group.name);}else UnityEngine.Object.Destroy(tool);break;
+   if(ps.AddPrefab(tool)){var edit=ScriptableObject.CreateInstance<IndividualSignalToolPrefab>();edit.name="CSKRIndividualSignalTool";var editUI=edit.AddComponent<UIObject>();editUI.m_Group=original.m_Group;editUI.m_Priority=original.m_Priority+2;editUI.m_Icon="coui://tlk/IndividualSignal.svg";if(!ps.AddPrefab(edit))UnityEngine.Object.Destroy(edit);var amber=ScriptableObject.CreateInstance<AmberToolPrefab>();amber.name="CSKRAmberWarningTool";var amberUI=amber.AddComponent<UIObject>();amberUI.m_Group=original.m_Group;amberUI.m_Priority=original.m_Priority+3;amberUI.m_Icon="coui://tlk/Icons/AmberWarning.svg";if(!ps.AddPrefab(amber))UnityEngine.Object.Destroy(amber);_done=true;RuntimeDiagnostics.Event("junction-menu registered next to "+p.name+" group="+original.m_Group.name);}else UnityEngine.Object.Destroy(tool);break;
   }
  }
 }

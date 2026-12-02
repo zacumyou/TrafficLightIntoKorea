@@ -20,8 +20,8 @@ public partial class MissingSignalAssetsSystem:GameSystemBase {
   if(_pendingMissing!=signature){_pendingMissing=signature;_checkAt=UnityEngine.Time.realtimeSinceStartup+10f;return;}
   try{
    app.ShowMessageDialog(new MessageDialog(LocalizedString.Value("TRAFFIC LIGHT INTO KOREA"),
-    LocalizedString.Value("신호등 에셋 구독이 필요합니다.\n\n기본 신호등 에셋 일부를 찾을 수 없습니다. Paradox Mods에서 이 모드에 필요한 신호등 에셋 팩을 구독하고 현재 플레이세트에서 활성화한 뒤 게임을 다시 실행해 주세요.\n이미 구독했다면 다운로드 완료 여부를 확인해 주세요."),
-    LocalizedString.Value("찾을 수 없는 에셋 ("+missing.Count+")\n"+string.Join("\n",missing)),true,LocalizedString.Value("확인")),_=>{});
+    LocalizedString.Id("TLK.Missing.Message"),
+    LocalizedString.Value(string.Format(Locale.Active("TLK.Missing.List"),missing.Count)+"\n"+string.Join("\n",missing)),true,LocalizedString.Id("TLK.Missing.OK")),_=>{});
    _finished=true;RuntimeDiagnostics.Event("Required signal assets missing: "+string.Join(", ",missing));
   }catch(Exception error){_checkAt=UnityEngine.Time.realtimeSinceStartup+10f;RuntimeDiagnostics.Event("Asset subscription dialog unavailable: "+error.Message);}
  }

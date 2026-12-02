@@ -2,7 +2,12 @@ using System;using System.Collections.Generic;using System.Linq;using Game.Prefa
 namespace TrafficLightIntoKorea {
 public partial class IndividualSignalData {
  internal bool AccessoryEnabled(Entity owner,Entity source,bool far,string key){var c=Get(owner,source);var disabled=far?c?.farProps:c?.nearProps;return disabled==null||Array.IndexOf(disabled,key)<0;}
- private Entity ApplyAccessories(Entity owner,Entity source,Entity prefab,bool far){if(prefab==Entity.Null)return prefab;var c=Get(owner,source);return World.GetExistingSystemManaged<OverrideSystem>().AccessoryTarget(owner,prefab,far?c?.farProps:c?.nearProps,far?c?.farRoadName:c?.nearRoadName);}
+ private Entity ApplyAccessories(Entity owner,SignalChoice c,Entity prefab,bool far){
+  if(prefab==Entity.Null||c==null)return prefab;
+  var disabled=far?c.farProps:c.nearProps;
+  var roadName=far?c.farRoadName:c.nearRoadName;
+  if((disabled==null||disabled.Length==0)&&string.IsNullOrEmpty(roadName))return prefab;
+  return World.GetExistingSystemManaged<OverrideSystem>().AccessoryTarget(owner,prefab,disabled,roadName);}
  internal bool SetAccessory(Entity display,IndividualSignalLink link,string slot,bool enabled){
   if(!_ready||!EntityManager.Exists(display)||!EntityManager.HasComponent<PrefabRef>(display))return false;
   var over=World.GetExistingSystemManaged<OverrideSystem>();var prefab=EntityManager.GetComponentData<PrefabRef>(display).m_Prefab;

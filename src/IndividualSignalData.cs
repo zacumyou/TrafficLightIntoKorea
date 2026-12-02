@@ -72,9 +72,10 @@ public partial class IndividualSignalData:GameSystemBase {
  internal string SignSelection(Entity owner,Entity source,bool far,int kind){var c=Get(owner,source);var list=far?c?.farSigns:c?.nearSigns;return list!=null&&kind>0&&kind<=list.Length?list[kind-1]??"auto":"auto";}
  internal bool SetSign(Entity owner,Entity source,bool far,int kind,string name){if(!_ready||kind<1||kind>3||name!="auto"&&name!="none"&&SignRules.Kind(name)!=kind)return false;var key=Key(owner,source);if(key==null)return false;var c=Get(owner,source);if(c==null)c=new SignalChoice{key=key};else if(c.key!=key)c=new SignalChoice{key=key,nearRoadName=c.nearRoadName,farRoadName=c.farRoadName,nearAsset=c.nearAsset,farAsset=c.farAsset,farMode=c.farMode,nearHidden=c.nearHidden,nearSigns=c.nearSigns,farSigns=c.farSigns,nearProps=c.nearProps,nearOffset=c.nearOffset,nearRotation=c.nearRotation,nearLateral=c.nearLateral,farOffset=c.farOffset,farRotation=c.farRotation,farLateral=c.farLateral,manualPosition=c.manualPosition,manualRotation=c.manualRotation,farProps=c.farProps};var old=far?c.farSigns:c.nearSigns;var list=new[]{"auto","auto","auto"};if(old!=null)Array.Copy(old,list,Math.Min(3,old.Length));list[kind-1]=name;if(far)c.farSigns=list;else c.nearSigns=list;_choices[key]=c;World.GetExistingSystemManaged<TrafficSignSystem>()?.RefreshOwner(owner);RuntimeDiagnostics.Event("Individual sign key="+key+" far="+far+" kind="+kind+" value="+name);return true;}
  internal string[] Allowed(){var set=new HashSet<string>(StringComparer.Ordinal);var settings=Mod.Settings;if(settings==null)return new string[0];foreach(var source in SourceNames.All)set.Add(settings.Selection(source));foreach(var extra in DirectionalTargetNames.Parse(settings.IndividualAssets))set.Add(extra);set.Add(settings.StraightLeftVehicleAsset);set.Add(settings.StraightLeftCrosswalkAsset);foreach(var name in Catalog.Vehicles)if(IndividualAssetRules.KoreanVehicle(name))set.Add(name);set.RemoveWhere(x=>string.IsNullOrEmpty(x)||!Catalog.Entries.ContainsKey(x)||x.StartsWith("NA_")||x.StartsWith("EU_"));var result=set.ToArray();Array.Sort(result,StringComparer.Ordinal);return result;}
- internal Entity Target(Entity owner,Entity source,Entity fallback,bool far){var choice=Get(owner,source);string name=far?choice?.farAsset:choice?.nearAsset;if(string.IsNullOrEmpty(name)||!Allowed().Contains(name)||!Catalog.Entries.TryGetValue(name,out var asset)||!EntityManager.HasComponent<TrafficLightData>(asset))return ApplyAccessories(owner,source,fallback,far);
+ internal Entity Target(Entity owner,Entity source,Entity fallback,bool far)=>Target(owner,Get(owner,source),fallback,far);
+ internal Entity Target(Entity owner,SignalChoice choice,Entity fallback,bool far){string name=far?choice?.farAsset:choice?.nearAsset;if(string.IsNullOrEmpty(name)||!Allowed().Contains(name)||!Catalog.Entries.TryGetValue(name,out var asset)||!EntityManager.HasComponent<TrafficLightData>(asset))return ApplyAccessories(owner,choice,fallback,far);
   // Visual selection does not change the original traffic simulation or its masks.
-  var proxy=World.GetExistingSystemManaged<OverrideSystem>().RegularProxy(asset);return ApplyAccessories(owner,source,proxy==Entity.Null?fallback:proxy,far);
+  var proxy=World.GetExistingSystemManaged<OverrideSystem>().RegularProxy(asset);return ApplyAccessories(owner,choice,proxy==Entity.Null?fallback:proxy,far);
  }
  protected override void OnCreate(){base.OnCreate();GameManager.instance.onGameSaveLoad+=Saved;}
  protected override void OnDestroy(){GameManager.instance.onGameSaveLoad-=Saved;base.OnDestroy();}
@@ -83,7 +84,7 @@ public partial class IndividualSignalData:GameSystemBase {
  private static string Folder=>Path.Combine(UnityEngine.Application.persistentDataPath,"ModsData","TrafficLightIntoKorea","IndividualSignals");
  private static string FileFor(string id){if(string.IsNullOrEmpty(id)||id.Any(c=>!Uri.IsHexDigit(c)&&c!='-'))throw new InvalidDataException("Invalid save identifier");return Path.Combine(Folder,id+".json");}
  protected override void OnGameLoadingComplete(Colossal.Serialization.Entities.Purpose p,GameMode m){base.OnGameLoadingComplete(p,m);_ready=m==GameMode.Game;if(!_ready||string.IsNullOrEmpty(_loadId))return;RuntimeDiagnostics.Event("Settings at save load: enabled="+(Mod.Settings?.Enabled??false)+" id="+_loadId);
-  try{var file=FileFor(_loadId);var data=SidecarStorage.Read(file,out var recovered);if(data==null){SaveStatus="이 세이브의 개별 설정 파일이 없습니다. / No settings sidecar for this save.";RuntimeDiagnostics.Event("Individual sidecar missing: "+file+"; local/cloud transfer requires matching JSON");return;}if(recovered){SaveStatus="설정 백업에서 복원했습니다. / Recovered settings from backup.";RuntimeDiagnostics.Event("Individual sidecar recovered from backup: "+file);}
+  try{var file=FileFor(_loadId);var data=SidecarStorage.Read(file,out var recovered);if(data==null){SaveStatus=Locale.Active("TLK.Save.NoFile");RuntimeDiagnostics.Event("Individual sidecar missing: "+file+"; local/cloud transfer requires matching JSON");return;}if(recovered){SaveStatus=Locale.Active("TLK.Save.Recovered");RuntimeDiagnostics.Event("Individual sidecar recovered from backup: "+file);}
    // Older Unity JSON files omit empty arrays. An absent signals array is valid.
    foreach(var c in data.signals??new SignalChoice[0])if(c!=null&&!string.IsNullOrEmpty(c.key)&&c.farMode>=-1&&c.farMode<=1)_choices[c.key]=c;
    foreach(var key in data.retainedNodes??new string[0])if(!string.IsNullOrEmpty(key))_retainedNodes.Add(key);
@@ -124,7 +125,7 @@ public partial class IndividualSignalData:GameSystemBase {
    _restoreScan=new IncrementalNodeRestore<Entity>(snapshot,_unresolved,RestoreKey,LegacyNodeKey,RestoreNode,priority);
   }
   _restoreScan.Step(64,.5);
-  if(_restoreScan.Done){_restoreState.CompletePass(_restoreNodeCount);_restoreScan=null;_restorePass++;_stalledPasses=_unresolved.Count<_restoreStartCount?0:_stalledPasses+1;_nextRestore=UnityEngine.Time.realtimeSinceStartup+IncrementalNodeRestore<Entity>.RetryDelay(_stalledPasses);SaveStatus="교차로 복원 "+_restored+"개 · 미확인 "+_unresolved.Count+"개 · 자동 검색 제외 "+_restoreState.Dormant.Count+"개";RuntimeDiagnostics.Event("Individual restore pass="+_restorePass+" restored="+_restored+" unresolved="+_unresolved.Count+" dormant="+_restoreState.Dormant.Count);}
+  if(_restoreScan.Done){_restoreState.CompletePass(_restoreNodeCount);_restoreScan=null;_restorePass++;_stalledPasses=_unresolved.Count<_restoreStartCount?0:_stalledPasses+1;_nextRestore=UnityEngine.Time.realtimeSinceStartup+IncrementalNodeRestore<Entity>.RetryDelay(_stalledPasses);SaveStatus=string.Format(Locale.Active("TLK.Save.Restored"),_restored,_unresolved.Count,_restoreState.Dormant.Count);RuntimeDiagnostics.Event("Individual restore pass="+_restorePass+" restored="+_restored+" unresolved="+_unresolved.Count+" dormant="+_restoreState.Dormant.Count);}
  }
  internal void BeforeSave(){if(!_ready||_saving)return;RuntimeDiagnostics.Event("Settings at save: enabled="+(Mod.Settings?.Enabled??false));_saving=true;_savedNodes.Clear();var keys=new HashSet<string>(_unresolved,StringComparer.Ordinal);using(var q=EntityManager.CreateEntityQuery(ComponentType.ReadOnly<KoreanJunction>(),ComponentType.Exclude<Deleted>(),ComponentType.Exclude<Temp>()))using(var nodes=q.ToEntityArray(Allocator.Temp))foreach(var n in nodes){_savedNodes.Add(n);var key=NodeKey(n);if(key!=null){keys.Add(key);RuntimeDiagnostics.Event("Individual save node="+n+" key="+key);}}
   _snapshot=_readFailed?null:Newtonsoft.Json.JsonConvert.SerializeObject(new SignalSidecar{saveName=_saveName,nearOnlyNodes=_bulkFar.Save(keys),retainedNodes=_retainedNodes.ToArray(),nodes=_restoreState.ActiveForSave(keys),dormantNodes=_restoreState.DormantForSave(keys),signals=_choices.Values.ToArray()},Newtonsoft.Json.Formatting.Indented);
@@ -135,14 +136,14 @@ public partial class IndividualSignalData:GameSystemBase {
  private void Saved(string name,string preview,bool start,bool success){
   if(start){_snapshot=null;_saveName=name;return;}AfterSave();
   if(!success){_snapshot=null;RuntimeDiagnostics.Event("Native save failed; sidecar not committed");return;}
-  if(_readFailed){SaveProblem="읽지 못한 기존 설정을 보호하기 위해 개별 설정 저장을 중단했습니다. / Settings save blocked to protect unread data.";RuntimeDiagnostics.Event(SaveProblem);return;}
-  if(_snapshot==null){SaveProblem="저장할 개별 설정 스냅샷이 없습니다. / Settings snapshot missing.";RuntimeDiagnostics.Event(SaveProblem);return;}
+  if(_readFailed){SaveProblem=Locale.Active("TLK.Save.Blocked");RuntimeDiagnostics.Event(SaveProblem);return;}
+  if(_snapshot==null){SaveProblem=Locale.Active("TLK.Save.Snapshot");RuntimeDiagnostics.Event(SaveProblem);return;}
   try{var metadata=GameManager.instance.settings.userState.lastSaveGameMetadata;if(metadata==null)throw new InvalidOperationException("Save metadata missing");
    var file=FileFor(metadata.id.guid.ToString());SidecarStorage.Write(file,_snapshot);
    // Normal loading uses metadata ID; direct-data loading uses SaveGameData ID.
    var data=metadata.target?.saveGameData;if(data!=null){var dataFile=FileFor(data.id.guid.ToString());if(!string.Equals(file,dataFile,StringComparison.OrdinalIgnoreCase))SidecarStorage.Write(dataFile,_snapshot);}
    _snapshot=null;SaveProblem="";SaveStatus="개별 설정 저장 완료";RuntimeDiagnostics.Event("Individual signal sidecar saved "+file);
-  }catch(Exception e){SaveStatus="개별 설정 저장 실패: "+e.Message;SaveProblem=SaveStatus;RuntimeDiagnostics.Event(SaveStatus);}
+  }catch(Exception e){SaveStatus=string.Format(Locale.Active("TLK.Save.WriteError"),e.Message);SaveProblem=SaveStatus;RuntimeDiagnostics.Event(SaveStatus);}
  }
  protected override void OnUpdate(){using(RuntimeDiagnostics.Measure("Individual.RestoreTick"))RestoreTick();}
 }

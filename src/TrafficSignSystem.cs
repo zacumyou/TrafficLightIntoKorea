@@ -18,6 +18,7 @@ public partial class TrafficSignSystem:GameSystemBase {
  private sealed class Entry {internal Entity Parent,Prefab,Owner;internal SignMount[] Mounts;internal Entity[] Signs,Targets;internal SignChoice[] Choices;internal float MissingApproachSince=-1;internal readonly HashSet<Entity> HiddenChildren=new HashSet<Entity>();internal SignRoadState Road;internal float2 Incoming;internal int Index;internal float NextApproach;internal int SyncFrame=-1;internal float NextReconcile,NextSyncCheck,NextRemote,NextVisualAudit;internal bool HasSync,LastHidden;internal Transform LastTransform;}
  private struct RoadKey:IEquatable<RoadKey>{internal Entity Owner,Edge;public bool Equals(RoadKey other)=>Owner==other.Owner&&Edge==other.Edge;public override bool Equals(object obj)=>obj is RoadKey other&&Equals(other);public override int GetHashCode()=>Owner.GetHashCode()*397^Edge.GetHashCode();}
  private readonly Dictionary<RoadKey,SignRoadState> _roadStates=new Dictionary<RoadKey,SignRoadState>();
+ private readonly Dictionary<Entity,List<SignRoadState>> _roadsByEdge=new Dictionary<Entity,List<SignRoadState>>();
  private readonly List<SignRoadState> _roadRound=new List<SignRoadState>();
  private readonly Dictionary<Entity,Entry> _entries=new Dictionary<Entity,Entry>();
  private readonly List<Entry> _round=new List<Entry>();
@@ -26,6 +27,7 @@ public partial class TrafficSignSystem:GameSystemBase {
  private readonly SignalStartupScan _startup=new SignalStartupScan();
  private readonly SignAssets _assets=new SignAssets();private PrefabSystem _prefabs;private OverrideSystem _overrides;
  private EntityQuery _signals,_changed,_roads,_deleted;private bool _ready,_saving;private int _cursor,_visibilityCursor,_phaseCursor,_lastCatalog=-1,_lastAssets;
+ private readonly Stopwatch _timer=new Stopwatch();
  private float _nextStatus;private int _processed,_created;private double _lastMs,_maxMs;internal static string Status="";
  internal bool[] MountKinds(Entity parent){var found=new bool[3];if(EntityManager.Exists(parent)&&EntityManager.HasComponent<PrefabRef>(parent))foreach(var mount in _overrides.SignLayout(EntityManager.GetComponentData<PrefabRef>(parent).m_Prefab))if(mount.Kind>=1&&mount.Kind<=3)found[mount.Kind-1]=true;return found;}
  internal string[] AvailableSigns(){var list=new List<string>();foreach(var name in SignRules.Names)if(_assets.Resolve(name,_prefabs,EntityManager)!=Entity.Null)list.Add(name);return list.ToArray();}
@@ -49,17 +51,40 @@ public partial class TrafficSignSystem:GameSystemBase {
  private void Mark(Entity e){if(Live(e)&&!EntityManager.HasComponent<BatchesUpdated>(e))EntityManager.AddComponent<BatchesUpdated>(e);}
  private void Delete(Entity e){if(Live(e))World.GetOrCreateSystemManaged<KoreanVisualLifecycleSystem>().Retire(e,NativeRemovalRetirement.ShouldPace(EntityManager,e));}
  private void Hidden(Entity e,bool hide){if(!Live(e))return;bool old=EntityManager.HasComponent<Hidden>(e);if(old==hide)return;if(hide)PersistentSignalVisibility.Hide(EntityManager,e);else PersistentSignalVisibility.Show(EntityManager,e);Mark(e);}
- private void ReleaseRoad(Entry entry){var state=entry.Road;if(state==null)return;entry.Road=null;if(--state.Users>0)return;_roadStates.Remove(new RoadKey{Owner=state.Owner,Edge=state.Edge});int last=_roadRound.Count-1;_roadRound[state.Index]=_roadRound[last];_roadRound[state.Index].Index=state.Index;_roadRound.RemoveAt(last);}
+ private void TrackRoad(SignRoadState state){
+  if(!_roadsByEdge.TryGetValue(state.Edge,out var states)){
+   states=new List<SignRoadState>(2);
+   _roadsByEdge.Add(state.Edge,states);
+  }
+  states.Add(state);
+ }
+ private void InvalidateChangedRoads(){
+  if(_roadsByEdge.Count==0||_roads.IsEmptyIgnoreFilter)return;
+  using(var roads=_roads.ToEntityArray(Allocator.Temp)){
+   foreach(var road in roads){
+    if(!_roadsByEdge.TryGetValue(road,out var states))continue;
+    foreach(var state in states){
+     state.NextRefresh=0;
+     if(_owners.TryGetValue(state.Owner,out var parents))foreach(var parent in parents)Queue(parent);
+    }
+   }
+  }
+ }
+ private void ReleaseRoad(Entry entry){var state=entry.Road;if(state==null)return;entry.Road=null;if(--state.Users>0)return;
+  var states=_roadsByEdge[state.Edge];
+  states.Remove(state);
+  if(states.Count==0)_roadsByEdge.Remove(state.Edge);
+  _roadStates.Remove(new RoadKey{Owner=state.Owner,Edge=state.Edge});int last=_roadRound.Count-1;_roadRound[state.Index]=_roadRound[last];_roadRound[state.Index].Index=state.Index;_roadRound.RemoveAt(last);}
  private void Release(Entry entry){ReleaseRoad(entry);foreach(var e in entry.Signs)Delete(e);foreach(var e in entry.HiddenChildren)Hidden(e,false);entry.HiddenChildren.Clear();if(_owners.TryGetValue(entry.Owner,out var set)){set.Remove(entry.Parent);if(set.Count==0)_owners.Remove(entry.Owner);}}
  private void Remove(Entry entry){Release(entry);_entries.Remove(entry.Parent);int last=_round.Count-1;_round[entry.Index]=_round[last];_round[entry.Index].Index=entry.Index;_round.RemoveAt(last);}
- internal void Clear(){_saving=false;foreach(var e in _round)Release(e);_entries.Clear();_round.Clear();_roadStates.Clear();_roadRound.Clear();_owners.Clear();_pending.Clear();_queued.Clear();_startup.Reset();_cursor=_visibilityCursor=_phaseCursor=0;}
+ internal void Clear(){_saving=false;foreach(var e in _round)Release(e);_entries.Clear();_round.Clear();_roadStates.Clear();_roadRound.Clear();_roadsByEdge.Clear();_owners.Clear();_pending.Clear();_queued.Clear();_startup.Reset();_cursor=_visibilityCursor=_phaseCursor=0;}
  protected override void OnUpdate(){using(RuntimeDiagnostics.Measure("TrafficSignSystem.OnUpdate")){if(_saving)return;if(!_ready||Mod.Settings==null||!Mod.Settings.Enabled){if(_round.Count>0)Clear();return;}
-  var timer=Stopwatch.StartNew();_created=0;_processed=0;
+  var timer=_timer;timer.Restart();_created=0;_processed=0;
   if(_lastCatalog!=Catalog.Version||_lastAssets!=_assets.Count){_lastCatalog=Catalog.Version;_lastAssets=_assets.Count;_startup.Request();}
   _startup.Tick(_signals,e=>e,Queue,UnityEngine.Time.realtimeSinceStartup);
-  using(var deleted=_deleted.ToEntityArray(Allocator.Temp))foreach(var e in deleted)Queue(e);
-  using(var changed=_changed.ToEntityArray(Allocator.Temp))foreach(var e in changed)Queue(e);
-  using(var roads=_roads.ToEntityArray(Allocator.Temp))if(roads.Length>0){var changedRoads=new HashSet<Entity>();foreach(var road in roads)changedRoads.Add(road);foreach(var state in _roadRound)if(changedRoads.Contains(state.Edge)){state.NextRefresh=0;if(_owners.TryGetValue(state.Owner,out var parents))foreach(var parent in parents)Queue(parent);}}
+  if(!_deleted.IsEmptyIgnoreFilter)using(var deleted=_deleted.ToEntityArray(Allocator.Temp))foreach(var e in deleted)Queue(e);
+  if(!_changed.IsEmptyIgnoreFilter)using(var changed=_changed.ToEntityArray(Allocator.Temp))foreach(var e in changed)Queue(e);
+  InvalidateChangedRoads();
   
   // Give both new work and existing objects a slice; neither can starve the other.
   for(int i=0;i<4&&_pending.Count>0&&timer.Elapsed.TotalMilliseconds<1.5;i++){var e=_pending.Dequeue();_queued.Remove(e);Reconcile(e);_processed++;}
@@ -81,7 +106,7 @@ public partial class TrafficSignSystem:GameSystemBase {
   if(now>=entry.NextApproach){var original=Original(parent);Entity edge=Entity.Null;float2 direction=0;
    if(Live(original)&&EntityManager.HasComponent<Transform>(original)&&SignalApproach.Try(EntityManager,owner,EntityManager.GetComponentData<Transform>(original),out int index,out direction))foreach(var item in EntityManager.GetBuffer<Game.Net.ConnectedEdge>(owner,true))if(item.m_Edge.Index==index){edge=item.m_Edge;break;}
    entry.NextApproach=now+10;
-   if(edge==Entity.Null){if(entry.MissingApproachSince<0)entry.MissingApproachSince=now;if(now-entry.MissingApproachSince>=10)ReleaseRoad(entry);entry.NextApproach=now+1;entry.NextReconcile=now+1;}else{entry.MissingApproachSince=-1;if(entry.Road==null||entry.Road.Edge!=edge){ReleaseRoad(entry);var key=new RoadKey{Owner=owner,Edge=edge};if(!_roadStates.TryGetValue(key,out var state)){state=new SignRoadState{Owner=owner,Edge=edge,Index=_roadRound.Count};_roadStates.Add(key,state);_roadRound.Add(state);}state.Users++;entry.Road=state;}entry.Incoming=direction;}
+   if(edge==Entity.Null){if(entry.MissingApproachSince<0)entry.MissingApproachSince=now;if(now-entry.MissingApproachSince>=10)ReleaseRoad(entry);entry.NextApproach=now+1;entry.NextReconcile=now+1;}else{entry.MissingApproachSince=-1;if(entry.Road==null||entry.Road.Edge!=edge){ReleaseRoad(entry);var key=new RoadKey{Owner=owner,Edge=edge};if(!_roadStates.TryGetValue(key,out var state)){state=new SignRoadState{Owner=owner,Edge=edge,Index=_roadRound.Count};_roadStates.Add(key,state);_roadRound.Add(state);TrackRoad(state);}state.Users++;entry.Road=state;}entry.Incoming=direction;}
   }
   if(entry.Road!=null&&now>=entry.Road.NextRefresh){entry.Road.Read(EntityManager,entry.Incoming);entry.Road.NextRefresh=now+2;entry.Road.Observe(EntityManager);
   }

@@ -15,7 +15,7 @@ public partial class ApproachSignalSystem {
  }
  // Called only by the existing budgeted junction rebuild, never by the frame sync.
  private void RebuildPedestrianMerges(Entity owner){
-  var local=new List<KeyValuePair<Entity,Entry>>();foreach(var pair in _entries)if(pair.Value.Owner==owner)local.Add(pair);
+  var local=new List<KeyValuePair<Entity,Entry>>();foreach(var source in _sourcesByOwner.Sources(owner))local.Add(new KeyValuePair<Entity,Entry>(source,_entries[source]));
   foreach(var pair in local)ReleasePedestrianMerge(pair.Value);
   local.Sort((a,b)=>a.Key.Index.CompareTo(b.Key.Index));
   var far=World.GetExistingSystemManaged<FarSignalSystem>();

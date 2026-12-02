@@ -15,7 +15,7 @@ public partial class KoreanJunctionSystem:GameSystemBase {
  internal static int SelectedCount;
  internal static KoreanJunctionSystem Active;
  private static BulkStatus _status;private static int _statusDone,_statusTotal;
- internal static string RestoreStatus {get{var gm=Game.SceneFlow.GameManager.instance;bool korean=gm!=null&&gm.localizationManager.activeDictionary.TryGetValue("TLK.Bulk.Korean",out var value)&&value=="1";return BulkStatusText.Format(_status,korean,_statusDone,_statusTotal);}}
+ internal static string RestoreStatus => _status==BulkStatus.None?"":string.Format(Locale.Active("TLK.Bulk."+_status),_statusDone,_statusTotal);
  private static void SetStatus(BulkStatus status,int done=0,int total=0){_status=status;_statusDone=done;_statusTotal=total;}
  private readonly SignQueue<KeyValuePair<Entity,bool>> _commands=new SignQueue<KeyValuePair<Entity,bool>>();
  private int _restoreTotal,_restoreDone;

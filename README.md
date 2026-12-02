@@ -1,6 +1,18 @@
-# Traffic Light Into Korea — 2.3.70
+# Traffic Light Into Korea — 2.3.71
 
-Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 모드입니다. 이 저장소는 Paradox Mods에 공개한 **2.3.70**의 소스, UI 리소스 및 회귀 테스트를 제공합니다.
+## 지원 언어 · Supported languages (22)
+
+한국어 · English · 日本語 · 简体中文 · 繁體中文 · Tiếng Việt · Bahasa Indonesia
+
+Deutsch · Español · Français · Português (Brasil) · Русский · Kiswahili · Hausa · Naijá (Nigerian Pidgin)
+
+العربية الفصحى · العربية المصرية · اردو · हिन्दी · मराठी · বাংলা · తెలుగు
+
+게임 언어를 자동으로 따릅니다. **일반 → 모드 언어**에서 원하는 언어를 선택할 수 있습니다.
+
+The mod follows your game language. Choose **General → Mod language** to switch.
+
+Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 모드입니다. 이 저장소는 Paradox Mods에 공개한 **2.3.71**의 소스, UI 리소스 및 회귀 테스트를 제공합니다.
 
 - [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows)
 - [필수 신호등·표지판 에셋 팩](https://mods.paradoxplaza.com/mods/159257/Windows)
@@ -9,12 +21,14 @@ Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 �
 
 ## 주요 기능
 
+- 도로 → 유지보수에서 점멸등 3종 배치 및 표지판·부착물 편집
+
 - 교차로별 또는 도시 전체 한국식 적용과 기본 신호등 복원
 - 도로 구조에 따른 에셋 자동 선택, 개별 에셋·표지판·부속 프롭 편집
 - 원본 신호 상태에 연동되는 본 위치·맞은편 표시
 - 반경 60m 안의 커서 수동 복제 배치, 자동·수동 복제 신호등 ±90도 회전
 - 본 위치 및 맞은편의 앞뒤·좌우 조절, 맞은편 준비 후 본 위치 숨김
-- 한국어·영어 개별 편집 UI 및 [커뮤니티 번역 안내](package/lang/README.txt)
+- 22개 언어의 설정 및 편집 도구 및 [커뮤니티 번역 안내](package/lang/README.txt)
 
 차량 통행 규칙이나 실제 신호 주기를 변경하는 모드는 아닙니다. 필수 에셋 팩을 활성화하고 로컬본과 구독본을 중복 활성화하지 마세요. TTE 또는 TLM을 사용하는 경우 둘 중 하나를 선택하는 것을 권장합니다.
 
@@ -26,7 +40,7 @@ Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 �
 4. 커서 배치는 개별 편집의 배치 항목에서 시작하고, 좌클릭으로 확정하거나 우클릭으로 취소합니다.
 5. 편집 후 도시를 저장합니다.
 
-## 2.3.70 성능 및 저장 변경
+## 성능 및 저장 안내
 
 게임의 자동 숨김 해제와 TLIK의 재숨김이 매 프레임 반복되던 경로를 수정했습니다. 새 표시 객체는 프레임당 최대 4개로 나누어 생성하며, 반복적인 저장 키 계산·렌더 쓰기·표지판 재검사 비용도 줄였습니다.
 
@@ -44,10 +58,10 @@ Cities: Skylines II의 교차로 신호등을 한국식 외형으로 바꾸는 �
 
 ## English
 
-This repository contains the source, UI resources and regression tests for **Traffic Light Into Korea 2.3.70**, published on [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows). The [asset pack](https://mods.paradoxplaza.com/mods/159257/Windows) is required.
+This repository contains the source, UI resources and regression tests for **Traffic Light Into Korea 2.3.71**, published on [Paradox Mods](https://mods.paradoxplaza.com/mods/159262/Windows). The [asset pack](https://mods.paradoxplaza.com/mods/159257/Windows) is required.
 
 Apply Korean visuals per junction or city-wide, edit individual signals and signs, and place linked duplicates with a cursor inside a 60m radius. Duplicate rotation supports ±90 degrees. The mod follows native signal states and does not change traffic permissions or signal timing.
 
-Version 2.3.70 prevents repeated native unhide/TLIK re-hide processing, spreads new signal creation over frames, and parks unresolved junction identifiers in `dormantNodes`. Save after restoration checks finish to exclude these identifiers from automatic searches on the next load. Individual signal settings remain stored; junctions can be reapplied manually.
+The mod prevents repeated native unhide/TLIK re-hide processing, spreads new signal creation over frames, and parks unresolved junction identifiers in `dormantNodes`. Save after restoration checks finish to exclude these identifiers from automatic searches on the next load. Individual signal settings remain stored; junctions can be reapplied manually.
 
 Back up the city and its sidecar JSON together. Do not enable local and subscribed copies simultaneously. SDK builds and automated fixtures passed; in-game FPS gains and all mod combinations remain unverified. See [BUILDING.md](BUILDING.md), [CHANGELOG.md](CHANGELOG.md), and [package/readme.txt](package/readme.txt).
