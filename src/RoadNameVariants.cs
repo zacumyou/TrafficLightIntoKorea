@@ -17,7 +17,7 @@ public partial class IndividualSignalData {
   // Clone all fields for legacy-key migration; keep independent near/far choices.
   choice=Newtonsoft.Json.JsonConvert.DeserializeObject<SignalChoice>(Newtonsoft.Json.JsonConvert.SerializeObject(choice));choice.key=key;
   if(link.Far)choice.farRoadName=name;else choice.nearRoadName=name;
-  _choices[key]=choice;World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshOwner(link.Owner);World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(link.Owner);return true;
+  RememberSource(choice,link.Owner,link.Source);_choices[key]=choice;World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshOwner(link.Owner);World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(link.Owner);return true;
  }
 }
 }

@@ -8,13 +8,33 @@ public partial class OverrideSystem:GameSystemBase,IPreDeserialize {
  internal static int ReloadCount,ReloadMissing;
  internal void RequestReload(){_reloadRequested=true;_next=0;}
  private readonly ApproachProxies _approachProxies=new ApproachProxies();
- internal void PrepareQueuedProxies(){_approachProxies.Process(this,_prefabs,EntityManager);PrepareAccessoryVariants();}
+ private readonly Dictionary<Entity,HashSet<Entity>> _waitingOwners=new Dictionary<Entity,HashSet<Entity>>();
+ private readonly List<Entity> _resolvedAssets=new List<Entity>();
+ internal void AwaitDisplay(Entity asset,Entity owner){
+  if(!_waitingOwners.TryGetValue(asset,out var owners))_waitingOwners[asset]=owners=new HashSet<Entity>();
+  owners.Add(owner);
+ }
+ private void RefreshResolvedDisplays(){
+  if(_waitingOwners.Count==0)return;
+  _resolvedAssets.Clear();
+  foreach(var pair in _waitingOwners){
+   if(!EntityManager.Exists(pair.Key)){_resolvedAssets.Add(pair.Key);continue;}
+   if(ApproachProxy(pair.Key)==Entity.Null)continue;
+   _resolvedAssets.Add(pair.Key);
+   foreach(var owner in pair.Value)if(EntityManager.Exists(owner)){
+    World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshOwner(owner);
+    World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(owner);
+   }
+  }
+  foreach(var asset in _resolvedAssets)_waitingOwners.Remove(asset);
+ }
+ internal void PrepareQueuedProxies(){RefreshResolvedDisplays();_approachProxies.Process(this,_prefabs,EntityManager);PrepareAccessoryVariants();}
  internal string ApproachProxyStatus(Entity source)=>_approachProxies.Status(source,_prefabs,EntityManager);
  internal Entity ApproachProxy(Entity source){var e=_approachProxies.Resolve(source,_prefabs,EntityManager);if(e!=Entity.Null)Mounts.Alias(e,source);return e;}
  private int _catalogRecoveryPasses,_catalogRecoveryNext;
  private EntityQuery _query;private PrefabSystem _prefabs;private bool _locked,_stopped,_cityRequested;private bool _allow=true;private int _next;
  protected override void OnCreate(){base.OnCreate();var mode=Game.SceneFlow.GameManager.instance.gameMode;_locked=mode==GameMode.Game;_cityRequested=_locked;_allow=mode!=GameMode.Editor;Catalog.Locked=_locked;_prefabs=World.GetOrCreateSystemManaged<PrefabSystem>();_query=GetEntityQuery(ComponentType.ReadOnly<PrefabData>(),ComponentType.ReadOnly<TrafficLightData>(),ComponentType.ReadOnly<SubMesh>(),ComponentType.ReadOnly<ObjectGeometryData>(),ComponentType.Exclude<Game.Common.Deleted>());}
- protected override void OnGamePreload(Purpose purpose,GameMode mode){base.OnGamePreload(purpose,mode);_cityRequested=mode==GameMode.Game;_allow=mode==GameMode.Game||mode==GameMode.MainMenu;_locked=false;Catalog.Locked=false;_catalogRecoveryPasses=0;_catalogRecoveryNext=0;_next=0;Mounts.Invalidate();InvalidateAccessories();Restore();}
+ protected override void OnGamePreload(Purpose purpose,GameMode mode){base.OnGamePreload(purpose,mode);_waitingOwners.Clear();_cityRequested=mode==GameMode.Game;_allow=mode==GameMode.Game||mode==GameMode.MainMenu;_locked=false;Catalog.Locked=false;_catalogRecoveryPasses=0;_catalogRecoveryNext=0;_next=0;Mounts.Invalidate();InvalidateAccessories();Restore();}
  protected override void OnGameLoaded(Context context){base.OnGameLoaded(context);_catalogRecoveryPasses=_cityRequested?25:0;_catalogRecoveryNext=0;_locked=_cityRequested;Catalog.Locked=_locked;}
  public void PreDeserialize(Context context){if(_stopped)return;Apply();_locked=_cityRequested;Catalog.Locked=_locked;}
  protected override void OnUpdate(){using(RuntimeDiagnostics.Measure("OverrideSystem.OnUpdate")){if(_stopped||Mod.Settings==null)return;int now=Environment.TickCount;if(_next!=0&&unchecked(now-_next)<0)return;_next=unchecked(now+1000);if(_reloadRequested){_reloadRequested=false;Mounts.Invalidate();InvalidateAccessories();World.GetExistingSystemManaged<TrafficSignSystem>()?.Reload();_approachProxies.Invalidate();_regularReady.Clear();Apply(_locked);Catalog.Version++;ReloadCount++;ReloadMissing=0;foreach(var name in SourceNames.All){var choice=Mod.Settings.Selection(name);if(!string.IsNullOrEmpty(choice)&&!Catalog.Entries.ContainsKey(choice))ReloadMissing++;}foreach(var choice in new[]{Mod.Settings.StraightLeftVehicleAsset,Mod.Settings.StraightLeftCrosswalkAsset})if(!string.IsNullOrEmpty(choice)&&!Catalog.Entries.ContainsKey(choice))ReloadMissing++;World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshAll();World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshAll();return;}if(_locked){if(_catalogRecoveryPasses>0&&(_catalogRecoveryNext==0||unchecked(now-_catalogRecoveryNext)>=0)){_catalogRecoveryPasses--;_catalogRecoveryNext=unchecked(now+5000);Apply(true);}PrepareApproachSelections();return;}Apply();}}

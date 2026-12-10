@@ -3,7 +3,7 @@
   var amberMode=false;
   var translations={}, iconsOnly=true;
   function tr(text){return translations[text] || text;}
-  var panel = null, x = 300, y = 220, position = null, drag = null, activeList = null, assetFilter = 'all', lampFilter='all', poleFilter='all', placementOpen=false, activeTab = 0;
+  var panel = null, x = 300, y = 220, position = null, drag = null, activeList = null, assetFilter = 'all', lampFilter='all', poleFilter='all', mountFilter='all', amberGroup=0, placementOpen=false, activeTab = 0;
   var css = document.createElement('style');
   css.textContent = [
     '.tlki-panel{position:fixed;z-index:19;width:386px;max-height:78vh;overflow:auto;background:rgba(13,14,16,.91);color:#eeeeef;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.48);font-family:var(--fontFamily);font-size:14px;pointer-events:auto;box-sizing:border-box;}',
@@ -61,7 +61,7 @@
   function clickSound() { engine.trigger('audio.playSound', 'select-item', 1); }
   function send(value) { clickSound(); engine.trigger(amberMode?'tlkIndividual.amber':'tlkIndividual.choose', value); }
   function bind(button, value) { button.type = 'button'; button.addEventListener('click', function (e) { e.stopPropagation(); send(value); }); }
-  function action(parent,label,value,glyph,danger){var names={manual:'CursorAdd',copy:'CursorAdd',reset:'Reset',restoreNear:'Eye',delete:'Trash',hideNear:'EyeOff',add:'FarAdd',auto:'FarAuto'},labels={manual:tr('복제 배치'),reset:tr('에셋 자동'),restoreNear:tr('본 위치 표시'),delete:tr('삭제'),hideNear:tr('본 위치 숨김'),add:tr('맞은편 추가'),auto:tr('맞은편 자동')};var b=element('button','tlki-action'+(danger?' tlki-danger':''),'',parent);b.appendChild(uiIcon(names[value]||'Reset'));element('span','tlki-action-label',labels[value]||label,b);tip(b,label);bind(b,value);return b;}
+  function action(parent,label,value,glyph,danger){var names={move:'Relocate',manual:'CursorAdd',copy:'CursorAdd',reset:'Reset',restoreNear:'Eye',delete:'Trash',hideNear:'EyeOff',add:'FarAdd',auto:'FarAuto'},labels={manual:tr('복제 배치'),reset:tr('에셋 자동'),restoreNear:tr('본 위치 표시'),delete:tr('삭제'),hideNear:tr('본 위치 숨김'),add:tr('맞은편 추가'),auto:tr('맞은편 자동')};var b=element('button','tlki-action'+(danger?' tlki-danger':''),'',parent);b.appendChild(uiIcon(names[value]||'Reset'));element('span','tlki-action-label',labels[value]||label,b);tip(b,label);bind(b,value);return b;}
   function place() {if(!panel)return;if(!position)position=[x+18,64];panel.style.maxHeight=Math.max(120,window.innerHeight-144)+'px';var rect=panel.getBoundingClientRect();position[0]=Math.max(8,Math.min(position[0],window.innerWidth-rect.width-8));position[1]=Math.max(8,Math.min(position[1],window.innerHeight-rect.height-8));panel.style.left=position[0]+'px';panel.style.top=position[1]+'px';}
   var sliderDrag=null;
   function controlIcon(name,parent){var img=element('img','tlki-control-icon','',parent);img.src='coui://tlk/Icons/'+name+'.svg';img.alt='';return img;}
@@ -85,7 +85,9 @@
     card.appendChild(readout);card.appendChild(reset);track.title=left&&right?left+' / '+right:title;set(value);
   }
 
-  function assetLabel(name){return name.replace(/^CSKR/i,'').replace(/TrafficLight/gi,'').replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_ ]+/g,' ').trim() || name;}
+  function assetLabel(name){
+    if(/1lSS/i.test(name))return 'SS · '+tr(/4w/i.test(name)?'4구':'3구')+(/SSLeftTrafficLight/i.test(name)?' ↰':'')+' · '+tr(/Left01$/i.test(name)?'좌 기둥':'우 기둥')+(/Crosswalk/i.test(name)?' + '+tr('보행등'):'');
+    if(/HeadOnly$/i.test(name))return tr('헤드 단독')+' · '+name.replace(/^CSKRTL|HeadOnly$/gi,'').replace('Left',' ↰');return name.replace(/^CSKR/i,'').replace(/TrafficLight/gi,'').replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_ ]+/g,' ').trim() || name;}
   function signKind(name){return name.indexOf('CSKRTrafficLightSignSpeed')===0?1:name.indexOf('CSKRTrafficLightSignBan')===0?3:2;}
   function signIcon(value) {
     var key=value.replace('CSKRTrafficLightSign','');
@@ -117,24 +119,37 @@
       function selectTab(index){hideTooltip();activeTab=index;help.title=[tr('신호등을 선택하고 아래 아이콘으로 배치합니다. 위치는 세부 배치에서 조절합니다.'),tr('유형별 하나만 선택됩니다. 수동 표지판은 통행 규칙을 바꾸지 않습니다. 금지 자동 선택 우선순위: 직진 · 좌회전 · 우회전 · 유턴.'),tr('미리 설정된 요소만 켜고 끌 수 있습니다. 초록색은 켜짐, 빈 회색은 꺼짐입니다.')][index];help.setAttribute('aria-label',help.title);tip(help,help.title);[signalPanel,signPanel,propsPanel].forEach(function(part,i){var selected=i===index;part.style.display=selected?'block':'none';part.setAttribute('role','tabpanel');part.setAttribute('id','tlki-tab-panel-'+i);part.setAttribute('aria-labelledby','tlki-tab-'+i);tabButtons[i].className='tlki-tab'+(selected?' tlki-tab-active':'');tabButtons[i].style.color=selected?'#86ceff':'#a6b2bf';tabButtons[i].setAttribute('role','tab');tabButtons[i].setAttribute('id','tlki-tab-'+i);tabButtons[i].setAttribute('aria-controls','tlki-tab-panel-'+i);tabButtons[i].setAttribute('aria-selected',selected?'true':'false');});place();}
       tabButtons.forEach(function(button,i){button.type='button';button.addEventListener('click',function(e){e.stopPropagation();clickSound();selectTab(i);});});
       panel.appendChild(signalPanel);panel.appendChild(signPanel);panel.appendChild(propsPanel);if(amberMode){
-        var choices=element('div','tlki-filters','',signalPanel);
-        var labels=['3구 교대','2구 두 쌍','3구 중앙'];
+        var groups=element('div','tlki-filters','',signalPanel),choices=element('div','tlki-filters','',signalPanel);
+        var labels=['3구 교대','2구 두 쌍','3구 중앙','2구','3구 교대','3구 중앙','2구','2구 두 쌍','3구 교대','3구 중앙'];
+        function family(i){return i<3?0:i<6?1:2;}
+        if(model.first||!model.assets.some(function(a){return family(a.index)===amberGroup;}))amberGroup=family(model.asset);
+        function drawAmber(group){
+          amberGroup=group;groups.textContent='';choices.textContent='';
+          ['기본형','SS','헤드 단독'].forEach(function(label,i){
+            if(!model.assets.some(function(a){return family(a.index)===i;}))return;
+            var b=element('button','tlki-filter'+(group===i?' tlki-filter-active':''),tr(label),groups);
+            b.setAttribute('aria-pressed',String(group===i));
+            b.addEventListener('click',function(e){e.stopPropagation();clickSound();drawAmber(i);place();});
+          });
         function option(parent,label,chosen,command,disabled){
           var b=element('button','tlki-filter'+(chosen?' tlki-filter-active':''),tr(label),parent);
           b.disabled=!!disabled;b.setAttribute('aria-pressed',chosen?'true':'false');bind(b,command);return b;
         }
-        model.assets.forEach(function(a){var b=option(choices,labels[a.index],a.index===model.asset,'asset:'+a.index);
-          if(a.thumbnail){var img=document.createElement('img');img.src=a.thumbnail;img.alt='';img.style.cssText='display:block;width:48px;height:48px;margin:auto;object-fit:contain';b.insertBefore(img,b.firstChild);}
+        model.assets.forEach(function(a){if(family(a.index)!==group)return;var b=option(choices,labels[a.index],a.index===model.asset,'asset:'+a.index);
+          if(a.thumbnail){var img=document.createElement('img');img.src=a.thumbnail;img.alt='';img.style.cssText='display:block;width:48px;height:48px;margin:auto;object-fit:contain';b.insertBefore(img,b.firstChild);}b.style.flexDirection='column';b.style.whiteSpace='normal';
         });
+        }
+        drawAmber(amberGroup);
         var controls=element('div','tlki-control-grid','',signalPanel);
         [['side','좌우','m',12,.1,'Lateral'],['forward','앞뒤','m',12,.1,'Move'],['height','높이','m',8,.1,'Move'],['rotation','회전','°',180,1,'Rotate']].forEach(function(c){transformControl(controls,model,c[0],tr(c[1]),c[2],-c[3],c[3],c[4],c[0],c[5]);});
-        var actions=element('div','tlki-actions','',signalPanel);action(actions,tr('복제 배치'),'copy');action(actions,tr('삭제'),'delete','',true);
+        var actions=element('div','tlki-actions','',signalPanel);action(actions,tr('마우스로 이동'),'move');action(actions,tr('복제 배치'),'copy');action(actions,tr('삭제'),'delete','',true);
       }else{
-      var assets = (model.assets || []).filter(function(item){var name=typeof item==='string'?item:item.name;var combined=/crosswalk/i.test(name),left=/Left01$/i.test(name);return (lampFilter==='all'||new RegExp(lampFilter,'i').test(name))&&(poleFilter==='all'||(poleFilter==='left'?left:!left))&&(assetFilter==='all'||(assetFilter==='combined'?combined:!combined));});
-      function filterGroup(label,group,selected,options){var filters=element('div','tlki-filters','',signalPanel);filters.setAttribute('role','group');filters.setAttribute('aria-label',label);element('span','tlki-filter-label',label,filters);options.forEach(function(entry){var button=element('button','tlki-filter'+(selected===entry[0]?' tlki-filter-active':''),entry[1],filters);button.type='button';button.setAttribute('aria-pressed',selected===entry[0]?'true':'false');button.addEventListener('click',function(e){e.stopPropagation();if(selected===entry[0])return;clickSound();if(group==='lamp')lampFilter=entry[0];else if(group==='pole')poleFilter=entry[0];else assetFilter=entry[0];if(activeList)activeList.scrollTop=0;window.tlkIndividual.show(model);});});}
+      var assets = (model.assets || []).filter(function(item){var name=typeof item==='string'?item:item.name;var head=/HeadOnly$/i.test(name),ss=/1lSS/i.test(name),combined=/crosswalk/i.test(name),left=/Left01$/i.test(name);return (mountFilter==='all'||(mountFilter==='head'?head:mountFilter==='ss'?ss:!ss&&!head))&&(!head||poleFilter==='all')&&(lampFilter==='all'||new RegExp(lampFilter,'i').test(name))&&(poleFilter==='all'||(poleFilter==='left'?left:!left))&&(assetFilter==='all'||(assetFilter==='combined'?combined:!combined));});
+      function filterGroup(label,group,selected,options){var filters=element('div','tlki-filters','',signalPanel);filters.setAttribute('role','group');filters.setAttribute('aria-label',label);element('span','tlki-filter-label',label,filters);options.forEach(function(entry){var button=element('button','tlki-filter'+(selected===entry[0]?' tlki-filter-active':''),entry[1],filters);button.type='button';button.setAttribute('aria-pressed',selected===entry[0]?'true':'false');button.addEventListener('click',function(e){e.stopPropagation();if(selected===entry[0])return;clickSound();if(group==='mount'){mountFilter=entry[0];if(mountFilter==='head'){poleFilter='all';assetFilter='all';}}else if(group==='lamp')lampFilter=entry[0];else if(group==='pole')poleFilter=entry[0];else assetFilter=entry[0];if(activeList)activeList.scrollTop=0;window.tlkIndividual.show(model);});});}
       filterGroup(tr('구 수'),'lamp',lampFilter,[['all',tr('전체')],['3w',tr('3구')],['4w',tr('4구')]]);
-      filterGroup(tr('기둥'),'pole',poleFilter,[['all',tr('전체')],['left',tr('좌 기둥')],['right',tr('우 기둥')]]);
-      filterGroup(tr('보행등'),'type',assetFilter,[['all',tr('전체')],['signal',tr('신호등만')],['combined',tr('보행자 겸용')]]);
+      filterGroup(tr('신호등'), 'mount',mountFilter,[['all',tr('전체')],['normal',tr('기본형')],['ss','SS'],['head',tr('헤드 단독')]]);
+      if(mountFilter!=='head')filterGroup(tr('기둥'),'pole',poleFilter,[['all',tr('전체')],['left',tr('좌 기둥')],['right',tr('우 기둥')]]);
+      if(mountFilter!=='head')filterGroup(tr('보행등'),'type',assetFilter,[['all',tr('전체')],['signal',tr('신호등만')],['combined',tr('보행자 겸용')]]);
       if(model.currentAsset){element('div','tlki-current-summary',tr('현재 표시 · ')+assetLabel(model.currentAsset),signalPanel);}
       var list = element('div', 'tlki-list', '', signalPanel), selectedRow = null;
       activeList=list;
@@ -156,7 +171,7 @@
         transformControl(controls,model,'farLateral',tr('좌우 위치'),'m',-3,3,.1,'lateral','Lateral',tr('왼쪽으로'),tr('오른쪽으로'));
         transformControl(controls,model,'farRotation',tr('회전 각도'),tr('도'),model.far?-90:-45,model.far?90:45,1,'rotation','Rotate',tr('왼쪽 회전'),tr('오른쪽 회전'));controls.title=tr('드래그 후 놓으면 적용됩니다. 양옆 버튼으로 미세 조절할 수 있습니다.');
       }
-      var actions = element('div', 'tlki-actions', '', signalPanel); action(actions,tr('커서로 복제 신호등 배치'), 'manual', 'add');
+      var actions = element('div', 'tlki-actions', '', signalPanel); action(actions,tr('마우스로 이동'),'move');if(!model.far&&!model.farReady)action(actions,tr('커서로 복제 신호등 배치'), 'manual', 'add');
       action(actions, tr('에셋 자동 선택으로 되돌리기'), 'reset', 'reset');
       if (model.far) { if(model.nearHidden)action(actions,tr('본 위치 신호등 살리기'),'restoreNear','reset');action(actions, tr('이 맞은편 신호등만 삭제'), 'delete', 'trash', true); }
       else { if(model.farReady)action(actions,tr('본 위치 신호등만 숨기기'),'hideNear','trash');else {var locked=action(actions,tr('맞은편 신호등을 생성한 뒤 본 위치 신호등만 숨길 수 있습니다.'),'hideNear','trash');locked.disabled=true;}var addButton=action(actions,model.farAddFailed?tr('불가능한 위치'):model.farAddPending?tr('위치 확인 중…'):tr('맞은편 신호등 추가 요청'),'add','add');addButton.disabled=!!(model.farAddFailed||model.farAddPending);addButton.style.color=model.farAddFailed?'#ff6b70':'';addButton.setAttribute('aria-live','polite');if(model.farAddFailed||model.farAddPending)element('div','tlki-status',model.farAddFailed?tr('불가능한 위치'):tr('위치 확인 중…'),signalPanel); action(actions, tr('맞은편 생성 여부를 자동으로 되돌리기'), 'auto', 'auto'); }

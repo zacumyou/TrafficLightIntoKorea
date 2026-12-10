@@ -32,6 +32,8 @@ namespace TrafficLightIntoKorea {
   // A ramp joining a city road must not acquire automatic signals either.
   internal static bool AllowsAutomaticSignals(EntityManager em, Entity node) {
    if (!HasRoadJunction(em, node)) return false;
+   // Temporary edges can lack their final composition. Check lane counts on dequeue.
+   bool eligible = em.HasComponent<Temp>(node) || Mod.Settings?.IncludeSmallJunctions == true;
    var arms = em.GetBuffer<ConnectedEdge>(node, true);
    foreach (var arm in arms) {
     var edge = arm.m_Edge;
@@ -43,8 +45,19 @@ namespace TrafficLightIntoKorea {
     if (!em.HasComponent<RoadData>(prefab)) return false;
     if ((em.GetComponentData<RoadData>(prefab).m_Flags & Game.Prefabs.RoadFlags.UseHighwayRules) != 0) return false;
 
+    if (eligible || !em.HasComponent<Game.Net.Composition>(edge)) continue;
+    var composition = em.GetComponentData<Game.Net.Composition>(edge).m_Edge;
+    if (!em.HasBuffer<NetCompositionLane>(composition)) continue;
+    int count = 0;
+    const Game.Prefabs.LaneFlags mask = Game.Prefabs.LaneFlags.Road | Game.Prefabs.LaneFlags.Master | Game.Prefabs.LaneFlags.BicyclesOnly;
+    foreach (var lane in em.GetBuffer<NetCompositionLane>(composition, true)) {
+     if ((lane.m_Flags & mask) == Game.Prefabs.LaneFlags.Road && ++count > 2) {
+      eligible = true;
+      break;
+     }
+    }
    }
-   return true;
+   return eligible;
   }
   protected override void OnUpdate(){
    var junctions=KoreanJunctionSystem.Active;

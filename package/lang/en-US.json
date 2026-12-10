@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Uses the selected visual where straight and left connections both exist. Does not change signal phases. Default OFF. Straight-left selections apply progressively to the current city once ready. Missing or incompatible selections retain the existing visual. Child meshes are included regardless of probability or randomization group. Unsupported animated structures are excluded. Also applies when two distinct exit roads differ by at least 35 degrees, including left/right-only approaches. Far copies require pedestrian space clear of vehicle lane widths.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Automatically apply Korean signals to new road junctions",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Apply Korean signals when construction creates a road junction with three or more arms. Existing junctions are unchanged.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Include junctions where every road has at most two lanes",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Include junctions where every road has at most two lanes",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Hide left duplicate (ON = right-hand traffic only)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Hides a replaced vehicle signal only when a matching replacement remains on its right. Pedestrian-only signals and uncertain pairs stay visible. Applies during play; default OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Enable all",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Mod language",
   "TLK.GameLanguage": "Game language",
   "TLK.Locale": "en-US",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Actions"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Actions",
+  "TLK.Individual.Mount0": "Head only",
+  "TLK.Individual.Mount1": "Standard",
+  "TLK.Individual.Mount2": "2 lamps",
+  "TLK.Individual.MoveSignal": "Move"
 }

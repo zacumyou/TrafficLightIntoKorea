@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Menggunakan visual yang dipilih di mana koneksi lurus dan kiri keduanya ada. Tidak mengubah fase sinyal. Default OFF. Pilihan kanan-kiri diterapkan secara bertahap ke kota saat ini setelah siap. Pilihan yang hilang atau tidak kompatibel mempertahankan visual yang ada. Jaring anak termasuk terlepas dari probabilitas atau kelompok randomisasi. Struktur animasi yang tidak didukung dikecualikan. Hal ini juga berlaku ketika dua jalan keluar yang berbeda berbeda setidaknya 35 derajat, termasuk pendekatan kiri/kanan saja. Kopi jauh membutuhkan ruang pejalan kaki yang jauh dari lebar jalur kendaraan.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Secara otomatis menerapkan sinyal Korea ke simpul jalan baru",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Gunakan sinyal Korea ketika konstruksi membuat persimpangan jalan dengan tiga atau lebih lengan. Persimpangan yang ada tidak berubah.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Sertakan simpang jika setiap jalan memiliki maksimal dua lajur",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Sertakan simpang jika setiap jalan memiliki maksimal dua lajur",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Sembunyikan duplikat kiri (ON = lalu lintas kanan saja)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Menyimpan sinyal kendaraan yang diganti hanya ketika pengganti yang cocok tetap di sebelah kanannya. Sinyal hanya untuk pejalan kaki dan pasangan yang tidak pasti tetap terlihat. Berlaku selama bermain; default OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Memungkinkan semua",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Bahasa mod",
   "TLK.GameLanguage": "Bahasa permainan",
   "TLK.Locale": "id-ID",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Tindakan"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Tindakan",
+  "TLK.Individual.Mount0": "Tanpa tiang",
+  "TLK.Individual.Mount1": "Standar",
+  "TLK.Individual.Mount2": "2 lampu",
+  "TLK.Individual.MoveSignal": "Pindahkan"
 }

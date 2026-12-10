@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Использует отобранное визуальное пространство, где существуют прямые и левые связи. Не изменяет фазы сигналов. По умолчанию ОFF. Правый-левый выбор постепенно применяется к нынешнему городу, когда он будет готов. Отсутствующие или несовместимые выборы сохраняют существующую визуальность. Детские сетки включаются вне зависимости от группы вероятности или рандомизации. Неподдерживаемые анимационные структуры исключаются. Также применяется, когда два разных выезда отличаются не менее чем на 35 градусов, включая только лево-правый подход. Далекие копии требуют пространства для пешеходов, свободного от ширины полосы транспортного средства.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Автоматическое применение корейских сигналов на новых дорожных перекрестках",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Применяйте корейские сигналы, когда строительство создает дорожное перекресток с тремя или более руками. Существующие пересечения остаются неизменными.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Включать перекрёстки, где на каждой дороге не более двух полос",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Включать перекрёстки, где на каждой дороге не более двух полос",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Скрыть левый дубликат (ON = только правая дорога)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Скрывает замененный сигнал транспортного средства только тогда, когда соответствующая замена остается на правой стороне. Сигналы для пешеходов и неопределенные пары остаются видимыми. Применяется во время игры; default OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Включить все",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Язык мода",
   "TLK.GameLanguage": "Язык игры",
   "TLK.Locale": "ru-RU",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Действия"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Действия",
+  "TLK.Individual.Mount0": "Без опоры",
+  "TLK.Individual.Mount1": "Обычный",
+  "TLK.Individual.Mount2": "2 лампы",
+  "TLK.Individual.MoveSignal": "Переместить"
 }

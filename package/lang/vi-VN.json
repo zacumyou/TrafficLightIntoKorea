@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Sử dụng hình ảnh được chọn nơi kết nối thẳng và trái đều tồn tại. Không thay đổi các giai đoạn tín hiệu. Tầm tắt. Các lựa chọn thẳng trái dần dần áp dụng cho thành phố hiện tại một khi đã sẵn sàng. Các lựa chọn thiếu hoặc không tương thích giữ lại hình ảnh hiện có. Các lưới trẻ em được bao gồm bất kể khả năng hoặc nhóm ngẫu nhiên. Các cấu trúc hoạt hình không hỗ trợ được loại trừ. Điều này cũng áp dụng khi hai đường thoát khác nhau khác nhau ít nhất 35 độ, bao gồm cả cách tiếp cận bên trái/người phải. Các bản sao xa đòi hỏi không gian cho người đi bộ tránh xa chiều rộng đường xe.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Tự động áp dụng tín hiệu Hàn Quốc cho các giao thông đường mới",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Sử dụng tín hiệu Hàn Quốc khi xây dựng tạo ra một giao lộ đường với ba cánh tay hoặc nhiều hơn. Các đường giao thông hiện có không thay đổi.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Bao gồm giao lộ mà mỗi đường có tối đa hai làn",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Bao gồm giao lộ mà mỗi đường có tối đa hai làn",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Cụm duplicate bên trái (ON = giao thông bên phải chỉ)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Cất dấu hiệu xe thay thế chỉ khi một thay thế phù hợp vẫn ở bên phải của nó. Các tín hiệu chỉ dành cho người đi bộ và các cặp không chắc chắn vẫn được nhìn thấy. Tác dụng trong khi chơi; mặc định OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Khả năng tất cả",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Ngôn ngữ bản mod",
   "TLK.GameLanguage": "Theo ngôn ngữ trò chơi",
   "TLK.Locale": "vi-VN",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Thao tác"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Thao tác",
+  "TLK.Individual.Mount0": "Chỉ đầu đèn",
+  "TLK.Individual.Mount1": "Tiêu chuẩn",
+  "TLK.Individual.Mount2": "2 đèn",
+  "TLK.Individual.MoveSignal": "Di chuyển"
 }

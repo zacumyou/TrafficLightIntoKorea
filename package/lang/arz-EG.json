@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "يستخدم البصرية المحددة حيث بتوجد اتصالات مستقيمة ويسارية كلاهما. مش بتغير مراحل الإشارة. افتتاح افتتاح. بتتطبق اختيارات اليمين واليسار تدريجياً على المدينة الحالية بمجرد أن تكون جاهزة. بتبقى الاختيارات المفقودة أو غير المتوافقة على البصيرة اللي موجودة. بيتم تضمين شبكات الأطفال بغض النظر عن المحتملة أو مجموعة العشوائية. بيتم استبعاد الهياكل المتحركة اللي مش معتمدة. بيتطبق أيضًا عندما تختلف طريقتان منفصلة من الخروج بنسبة 35 درجة على الأقل، بما في ذلك النهج اليسرى / اليمين فقط. النسخ البعيدة بتتطلب مساحة للمشاة بعيدة عن عرض مسار السيارة.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "بتطبيق الإشارات الكورية تلقائيًا على تقاطعات الطرق الجديدة",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "بتطبق الإشارات الكورية لما يخلق البناء صففة طريق بثلاث أذرع أو أكثر. المقاطع اللي موجودة مش متغيرة.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "شمل التقاطعات اللي كل طريق فيها حارتين أو أقل",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "شمل التقاطعات اللي كل طريق فيها حارتين أو أقل",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "إخفاء النسخة الأيسر (ON = حركة المرور اليمنى فقط)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "يخفي إشارة المركبة المستبدلة فقط عندما يبقى إشارات استبدال متطابقة على يمينها. بتبقى إشارات المشاة وحدها وأزواج غير مؤكدة مرئية. بتطبق أثناء اللعب؛ إيقاف افتراضي.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "تمكين كل شي",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "لغة المود",
   "TLK.GameLanguage": "لغة اللعبة",
   "TLK.Locale": "arz-EG",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "إجراءات"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "إجراءات",
+  "TLK.Individual.Mount0": "رأس بس",
+  "TLK.Individual.Mount1": "عادي",
+  "TLK.Individual.Mount2": "لمبتين",
+  "TLK.Individual.MoveSignal": "نقل"
 }

@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Matumizi ya picha zilizochaguliwa ambapo uhusiano wa moja kwa moja na wa kushoto zote mbili zipo. Haibadili vipindi vya ishara. By default OFF. Uchaguzi wa moja kwa moja na wa kushoto unatumiwa hatua kwa hatua kwa jiji la sasa linapokuwa tayari. Uchaguzi wa kukosa au kutofautiana huhifadhi picha zilizopo. Watoto mesh ni pamoja bila kujali uwezekano au randomization kundi. Miundo ya kusisimua isiyoungwa mkono inachukuliwa nje. Inatumika pia wakati barabara mbili tofauti za kutoka zinatofautiana kwa angalau digrii 35, ikiwa ni pamoja na njia za kushoto / kulia tu. Nakala za mbali zinahitaji nafasi ya wapanda-farasi mbali na upana wa barabarani la gari.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Tumia ishara za Korea moja kwa moja kwenye vijia vipya vya barabara",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Tumia ishara za Kikorea wakati ujenzi unapojenga kiunganisho cha barabara chenye mikono mitatu au zaidi. Viunganisho vilivyopo havibadiliki.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Jumuisha makutano ambapo kila barabara ina njia zisizozidi mbili",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Jumuisha makutano ambapo kila barabara ina njia zisizozidi mbili",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Funga duplicate kushoto (ON = trafiki ya mkono wa kulia tu)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Anaficha ishara ya gari lililobadilishwa tu wakati mbadala unaofanana unabaki kwenye kulia kwake. Ishara za wapanda miguu tu na jozi zisizo na uhakika huonekana. Inatumika wakati wa kucheza; default OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Kuwezesha wote",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Lugha ya mod",
   "TLK.GameLanguage": "Lugha ya mchezo",
   "TLK.Locale": "sw-KE",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Vitendo"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Vitendo",
+  "TLK.Individual.Mount0": "Kichwa tu",
+  "TLK.Individual.Mount1": "Kawaida",
+  "TLK.Individual.Mount2": "Taa 2",
+  "TLK.Individual.MoveSignal": "Hamisha"
 }

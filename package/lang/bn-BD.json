@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "নির্বাচিত ভিজ্যুয়াল ব্যবহার করে যেখানে উভয় ডান এবং বাম সংযোগ বিদ্যমান। সিগন্যাল ফেজ পরিবর্তন করে না। ডিফল্টভাবে বন্ধ। এখনকার শহরটি প্রস্তুত হয়ে গেলে ধীরে ধীরে ডান-বাম নির্বাচনগুলি প্রযোজ্য হবে। অনুপস্থিত বা অসামঞ্জস্যপূর্ণ নির্বাচনগুলি বিদ্যমান ভিজ্যুয়াল সংরক্ষণ করে। সম্ভাব্যতা বা র্যান্ডমাইজেশন গ্রুপ নির্বিশেষে শিশু জাল অন্তর্ভুক্ত করা হয়। সমর্থিত অ্যানিমেটেড কাঠামো বাদ দেওয়া হয়। একইভাবে, যখন দুটি পৃথক প্রস্থান পথ কমপক্ষে 35 ডিগ্রী আলাদা থাকে, তখন এটি কেবল বাম / ডান দিকের পদ্ধতিগুলি অন্তর্ভুক্ত করে। দূরবর্তী কপিগুলির জন্য পথচারীদের জন্য পথের প্রস্থের বাইরে জায়গা প্রয়োজন।",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "নতুন সড়ক সংযোগস্থলে স্বয়ংক্রিয়ভাবে কোরিয়ান সিগন্যাল প্রয়োগ করুন",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "নির্মাণে তিনটি বা ততোধিক বাহু সহ একটি সড়ক সংযোগ স্থাপন করার সময় কোরিয়ান সিগন্যাল প্রয়োগ করুন। বিদ্যমান সংযোগগুলি অপরিবর্তিত।",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "সব রাস্তা সর্বোচ্চ দুই লেনের হলে সেই মোড়ও অন্তর্ভুক্ত করুন",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "সব রাস্তা সর্বোচ্চ দুই লেনের হলে সেই মোড়ও অন্তর্ভুক্ত করুন",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "বাম ডুপ্লিকেট লুকান ( ON = শুধুমাত্র ডান হাতের ট্র্যাফিক)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "একটি প্রতিস্থাপিত যানবাহন সংকেত কেবল তখনই লুকায় যখন এটির ডানদিকে একটি যথোপযুক্ত প্রতিস্থাপন থাকে। শুধুমাত্র পথচারীদের জন্য সংকেত এবং অনিশ্চিত জোড়া দৃশ্যমান থাকে। খেলার সময় প্রযোজ্য; ডিফল্ট অফ।",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "সব সক্ষম করুন",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "মডের ভাষা",
   "TLK.GameLanguage": "গেমের ভাষা",
   "TLK.Locale": "bn-BD",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "কার্যক্রম"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "কার্যক্রম",
+  "TLK.Individual.Mount0": "শুধু হেড",
+  "TLK.Individual.Mount1": "সাধারণ",
+  "TLK.Individual.Mount2": "২ বাতি",
+  "TLK.Individual.MoveSignal": "সরান"
 }

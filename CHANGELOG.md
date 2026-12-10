@@ -1,3 +1,13 @@
+# 2.3.77
+
+• 개별 편집에서 SS 신호등과 헤드 단독형을 고를 수 있습니다. 설치한 신호등은 마우스로 옮길 수 있고 점멸등은 배치 구성을 복사할 수 있습니다.
+• 새 교차로 자동 적용 시 모든 도로가 왕복 2차로 이하인 교차로는 기본적으로 건너뜁니다. 설정에서 포함할 수 있습니다.
+• 개별 신호등 교체 시 높이 보정과 저장 후 에셋·위치 복원을 개선했습니다. 교체한 신호등이 많은 도시에서 복원 처리 부하를 줄였습니다.
+
+• Choose super-short signals and attachable heads in the individual editor. Reposition installed signals with the mouse and copy an amber light’s setup.
+• Automatic placement now skips new junctions where every road has at most two lanes. You can include them in settings.
+• Improved height adjustment when switching heads and restoration of edited assets and positions after loading. Reduced processing during restoration in cities with many customized signals.
+
 # 2.3.72
 
 Cities: Skylines II 1.7 업데이트에 맞춰 호환성을 갱신했습니다.

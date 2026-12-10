@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Yana amfani da zaɓaɓɓen gani inda madaidaiciya da hagu dangane duka wanzu. Ba ya canza siginar siginar. An kashe ta tsohuwa. Zaɓuɓɓukan dama-hagu suna amfani da hankali ga birnin yanzu da zarar an shirya. Zaɓuɓɓukan da suka ɓace ko waɗanda ba su dace ba suna riƙe da hotunan da ke akwai. Ana haɗa raga na yara ba tare da la'akari da yiwuwar ko ƙungiyar bazuwar ba. Ba a haɗa gine-ginen da ba a tallafawa ba. Hakanan ya shafi lokacin da hanyoyi biyu daban-daban na fita suka bambanta da digiri 35 aƙalla, gami da hanyoyin hagu / dama kawai. A wasu lokatai, ana bukatar wurin da za a yi amfani da shi don yin tafiya a nesa.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Aika siginar Koriya ta atomatik zuwa sabbin hanyoyi",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Yi amfani da siginar Koriya lokacin da gine-gine ya haifar da hanyar haɗuwa da makamai uku ko fiye. Ƙungiyoyin da suke yanzu ba su canja ba.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Haɗa mahadar da kowace hanya ke da layi biyu ko ƙasa",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Haɗa mahadar da kowace hanya ke da layi biyu ko ƙasa",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Ɓoye kwafin hagu (ON = zirga-zirgar hannun dama kawai)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Yana ɓoye siginar motar da aka maye gurbin kawai lokacin da maye gurbi mai dacewa ya kasance a damansa. Alamu ga masu tafiya ne kawai da kuma nau'i-nau'i na rashin tabbas sun kasance a bayyane. Yana aiki a lokacin wasa; tsoho KASHE.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Ka kunna duk",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Harshen mod",
   "TLK.GameLanguage": "Harshen wasa",
   "TLK.Locale": "ha-NG",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Ayyuka"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Ayyuka",
+  "TLK.Individual.Mount0": "Kai kawai",
+  "TLK.Individual.Mount1": "Na yau da kullum",
+  "TLK.Individual.Mount2": "Fitilu 2",
+  "TLK.Individual.MoveSignal": "Matsar"
 }

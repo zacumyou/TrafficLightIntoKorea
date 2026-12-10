@@ -10,7 +10,7 @@ internal static class ThreeLampRules {
  // available left movement instead of reading an empty straight-lane set.
  internal static int RoundState(int straight,int left,bool hasStraight,bool hasLeft)=>!hasStraight&&hasLeft?left:straight;
  internal static int Score(string name,string preferred,string original,bool leftArrow=true){
- if(!name.StartsWith("CSKR",StringComparison.OrdinalIgnoreCase)||name.IndexOf("Flashing",StringComparison.OrdinalIgnoreCase)>=0)return -1;
+ if(name.EndsWith("HeadOnly",StringComparison.Ordinal)||!name.StartsWith("CSKR",StringComparison.OrdinalIgnoreCase)||name.IndexOf("Flashing",StringComparison.OrdinalIgnoreCase)>=0)return -1;
  bool two=name.IndexOf("3w2l",StringComparison.OrdinalIgnoreCase)>=0,one=name.IndexOf("3w1l",StringComparison.OrdinalIgnoreCase)>=0;if(!two&&!one)return -1;
  // Left after TrafficLight describes placement; Left before it denotes the arrow head.
  if((name.IndexOf("LeftTrafficLight",StringComparison.OrdinalIgnoreCase)>=0)!=leftArrow)return -1;

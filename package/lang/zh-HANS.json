@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "在同时有直行和左转连接的入口显示所选外观，不改变信号相位。默认关闭。直行左转资产准备后逐步应用于当前城市。未选择或不兼容则保留现有外观。忽略概率和随机分组，合并所有子网格。不支持的动画结构除外。 不同出口方向相差至少35度时也适用（包括只能左右转）。远端副本仅放置在不侵入机动车道宽度的步行空间。",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "自动将韩国信号应用于新路口",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "施工时使用韩国信号创建三或多臂的道路交叉口. 目前的交叉路口没有变化.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "包含所有道路双向合计均不超过两车道的路口",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "包含所有道路双向合计均不超过两车道的路口",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "隐藏左侧重复信号灯（ON = 仅右侧通行）",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "仅在同方向右侧存在匹配的替换信号灯时隐藏左侧车辆信号灯。保留行人专用及无法确认的配对。游戏中应用，默认关闭。",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "全部启用",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "模组语言",
   "TLK.GameLanguage": "跟随游戏语言",
   "TLK.Locale": "zh-HANS",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "操作"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "操作",
+  "TLK.Individual.Mount0": "仅灯头",
+  "TLK.Individual.Mount1": "标准型",
+  "TLK.Individual.Mount2": "2灯",
+  "TLK.Individual.MoveSignal": "移动"
 }

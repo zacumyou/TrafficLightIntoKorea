@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "రెండు కుడి మరియు ఎడమ కనెక్షన్లు ఉనికిలో ఉన్న ఎంచుకున్న దృశ్యాన్ని ఉపయోగిస్తుంది. సిగ్నల్ దశలను మార్చదు. డిఫాల్ట్ ఆఫ్. ఎడమవైపు నుండి కుడివైపుకు ఎంపికలు ఇప్పుడు సిద్ధంగా ఉన్న నగరానికి క్రమంగా వర్తిస్తాయి. తప్పిపోయిన లేదా అనుకూలమైన ఎంపికలు ఇప్పటికే ఉన్న దృశ్యమానతను కాపాడుతాయి. సంభావ్యత లేదా యాదృచ్ఛికత సమూహం సంబంధం లేకుండా పిల్లల మెష్లు చేర్చబడ్డాయి. మద్దతు లేని యానిమేటెడ్ నిర్మాణాలు మినహాయించబడ్డాయి. రెండు వేర్వేరు నిష్క్రమణ మార్గాలు కనీసం 35 డిగ్రీల తేడా ఉన్నప్పుడు కూడా ఇది వర్తిస్తుంది, ఎడమ / కుడి-మాత్రమే విధానాలను కలిగి ఉంటుంది. దూరపు కాపీలు వాహనం యొక్క లైన్ వెడల్పు నుండి దూరంగా ఉన్న పాదచారుల స్థలాన్ని అవసరం.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "కొత్త రహదారి విభాగానికి స్వయంచాలకంగా కొరియా సంకేతాలను వర్తించండి",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "నిర్మాణంలో మూడు లేదా అంతకంటే ఎక్కువ చేతులతో రహదారి విభాగాన్ని సృష్టించినప్పుడు కొరియా సంకేతాలను వర్తింపజేయండి. ఇప్పటికే ఉన్న కంక్షన్లు మారలేదు.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "ప్రతి రోడ్డులో గరిష్ఠంగా రెండు లేన్లు ఉన్న కూడళ్లను కూడా చేర్చు",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "ప్రతి రోడ్డులో గరిష్ఠంగా రెండు లేన్లు ఉన్న కూడళ్లను కూడా చేర్చు",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "ఎడమ డబుల్స్ దాచండి (ON = కుడి చేతి ట్రాఫిక్ మాత్రమే)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "భర్తీ చేయబడిన వాహనం సిగ్నల్ కుడివైపున సరిపోయే భర్తీ అయినప్పుడు మాత్రమే దాచిపెడుతుంది. పాదచారులకు మాత్రమే సిగ్నల్స్ మరియు అనిశ్చిత జంటలు కనిపిస్తాయి. ఆట సమయంలో వర్తిస్తుంది; డిఫాల్ట్గా OFF.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "అన్నింటిని ఎనేబుల్ చేయండి",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "మోడ్ భాష",
   "TLK.GameLanguage": "ఆట భాష",
   "TLK.Locale": "te-IN",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "చర్యలు"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "చర్యలు",
+  "TLK.Individual.Mount0": "హెడ్ మాత్రమే",
+  "TLK.Individual.Mount1": "సాధారణం",
+  "TLK.Individual.Mount2": "2 దీపాలు",
+  "TLK.Individual.MoveSignal": "తరలించు"
 }

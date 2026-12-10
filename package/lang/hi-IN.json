@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "चयनित दृश्य का उपयोग करता है जहां सीधे और बाएं कनेक्शन दोनों मौजूद हैं। संकेत चरणों को नहीं बदलता है। डिफ़ॉल्ट रूप से बंद. सही-बाएं विकल्प एक बार तैयार होने पर धीरे-धीरे वर्तमान शहर पर लागू होते हैं। अनुपस्थित या असंगत चयन मौजूदा दृश्य को बनाए रखते हैं। बच्चे के जाल को संभावना या यादृच्छिकता समूह के बावजूद शामिल किया जाता है। असमर्थित एनिमेटेड संरचनाओं को बाहर रखा गया है। यह तब भी लागू होता है जब दो अलग-अलग निकास मार्गों में कम से कम 35 डिग्री का अंतर होता है, जिसमें केवल बाएं/दाएं दृष्टिकोण शामिल होते हैं। दूर की प्रतियों में पैदल चलने वालों के लिए वाहन लेन की चौड़ाई से दूर स्थान की आवश्यकता होती है।",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "नए सड़क चौराहों पर स्वचालित रूप से कोरियाई संकेत लागू करें",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "जब निर्माण में तीन या अधिक हाथों के साथ सड़क चौराहे का निर्माण किया जाए तो कोरियाई संकेतों को लागू करें। मौजूदा जंक्शन अपरिवर्तित हैं।",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "केवल दो या कम लेन वाली सड़कों के चौराहे भी शामिल करें",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "केवल दो या कम लेन वाली सड़कों के चौराहे भी शामिल करें",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "बाईं ओर डुप्लिकेट छिपाएं ( ON = केवल दाईं ओर ट्रैफ़िक)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "प्रतिस्थापित वाहन सिग्नल को केवल तभी छिपाता है जब उसके दाहिने भाग में प्रतिस्थापित प्रतिस्थापन रहता हो। केवल पैदल चलने वाले सिग्नल और अनिश्चित जोड़े दिखाई देते रहते हैं। खेल के दौरान लागू; डिफ़ॉल्ट रूप से बंद।",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "सभी को सक्षम करें",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "मॉड की भाषा",
   "TLK.GameLanguage": "गेम की भाषा",
   "TLK.Locale": "hi-IN",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "कार्रवाइयाँ"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "कार्रवाइयाँ",
+  "TLK.Individual.Mount0": "केवल हेड",
+  "TLK.Individual.Mount1": "सामान्य",
+  "TLK.Individual.Mount2": "2 बत्तियाँ",
+  "TLK.Individual.MoveSignal": "खिसकाएँ"
 }

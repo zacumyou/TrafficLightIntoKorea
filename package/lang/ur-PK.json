@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "منتخب کردہ بصری کا استعمال کرتا ہے جہاں سیدھے اور بائیں کنکشن دونوں موجود ہیں. سگنل کے مراحل کو تبدیل نہیں کرتا۔ ڈیفالٹ آف. سیدھے بائیں انتخاب ایک بار تیار ہونے کے بعد آہستہ آہستہ موجودہ شہر پر لاگو ہوتے ہیں۔ لاپتہ یا ناقابل مطابقت انتخاب موجودہ بصری کو برقرار رکھتے ہیں. بچوں کے میشوں کو احتمال یا بے ترتیب گروپ سے قطع نظر شامل کیا جاتا ہے. غیر معاون متحرک ڈھانچے کو خارج کر دیا گیا ہے. یہ بھی لاگو ہوتا ہے جب دو الگ الگ نکلنے والی سڑکوں میں کم از کم 35 ڈگری کا فرق ہوتا ہے، جس میں صرف بائیں/دائیں نقطہ نظر شامل ہوتے ہیں۔ بہت دور کی نقلیں پیدل چلنے والوں کے لئے گاڑی کی لین کی چوڑائی سے دور جگہ کی ضرورت ہوتی ہیں۔",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "نئے سڑک کے چوراہوں پر خود بخود کورین سگنل لاگو کریں",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "جب تعمیر میں تین یا اس سے زیادہ بازوؤں والی سڑک کے کنکشن پیدا ہوتے ہیں تو کورین سگنل لگائیں۔ موجودہ کنکشنز میں کوئی تبدیلی نہیں آئی۔",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "وہ چوراہے بھی شامل کریں جہاں ہر سڑک دو لین یا اس سے کم ہو",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "وہ چوراہے بھی شامل کریں جہاں ہر سڑک دو لین یا اس سے کم ہو",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "بائیں ڈپلیکیٹ چھپائیں (ON = صرف دائیں ہاتھ کی ٹریفک)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "تبدیل شدہ گاڑی کے سگنل کو صرف اس وقت چھپاتا ہے جب اس کے دائیں طرف ایک مماثل متبادل رہتا ہے۔ صرف پیدل چلنے والوں کے لئے سگنل اور غیر یقینی جوڑے نظر آتے رہتے ہیں۔ کھیل کے دوران لاگو؛ ڈیفالٹ آف.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "سب کو فعال کریں",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "موڈ کی زبان",
   "TLK.GameLanguage": "گیم کی زبان",
   "TLK.Locale": "ur-PK",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "اقدامات"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "اقدامات",
+  "TLK.Individual.Mount0": "صرف ہیڈ",
+  "TLK.Individual.Mount1": "عام",
+  "TLK.Individual.Mount2": "2 بتیاں",
+  "TLK.Individual.MoveSignal": "منتقل کریں"
 }

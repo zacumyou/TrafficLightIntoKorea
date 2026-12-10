@@ -86,13 +86,21 @@ public partial class AmberRemovalSystem : GameSystemBase {
  void Retire(Entity e){if(EntityManager.Exists(e)&&EntityManager.HasComponent<AmberAttachment>(e)&&!EntityManager.HasComponent<Deleted>(e))EntityManager.AddComponent<Deleted>(e);}
 }
 public partial class AmberTool : ToolBaseSystem {
- internal static readonly string[] Assets={"CSKR3w1lAmberWarningAlternate01","CSKR2w2lAmberWarningAlternate01","CSKR3w1lAmberWarningCenter01"};
+ internal static readonly string[] Assets={"CSKR3w1lAmberWarningAlternate01","CSKR2w2lAmberWarningAlternate01","CSKR3w1lAmberWarningCenter01",
+  // Append only. Saved cities persist the array index.
+  "CSKR2w1lSSAmberWarningAlternate01",
+  "CSKR3w1lSSAmberWarningAlternate01",
+  "CSKR3w1lSSAmberWarningCenter01",
+  "CSKRTL2w1lAmberAlternateHeadOnly",
+  "CSKRTL2w2lAmberAlternateHeadOnly",
+  "CSKRTL3w1lAmberAlternateHeadOnly",
+  "CSKRTL3w1lAmberCenterHeadOnly"};
  const string Controller="CSKRTLControlBox01";
  AmberToolPrefab _tool;
  Entity _selected;
  AmberPlacement _draft;
  AmberOptions _options;
- bool _copy,_panel;
+ bool _copy,_moving,_panel;
  readonly PanelCommandQueue _commands=new PanelCommandQueue();
  bool _rotating,_rotationModified;
  float _startMouseX,_startAngle;
@@ -100,7 +108,7 @@ public partial class AmberTool : ToolBaseSystem {
  public override PrefabBase GetPrefab()=>_tool;
  public override bool TrySetPrefab(PrefabBase prefab){if(!(prefab is AmberToolPrefab tool))return false;_tool=tool;return true;}
  public override void InitializeRaycast(){
-  base.InitializeRaycast();m_ToolRaycastSystem.typeMask=TypeMask.Terrain|TypeMask.Net|TypeMask.StaticObjects;
+  base.InitializeRaycast();m_ToolRaycastSystem.typeMask=TypeMask.Terrain|TypeMask.Net|((_copy||_moving)?(TypeMask)0:TypeMask.StaticObjects);
   m_ToolRaycastSystem.collisionMask=CollisionMask.OnGround|CollisionMask.Overground;
  }
  EntityQuery _objectPrefabs;
@@ -141,7 +149,7 @@ public partial class AmberTool : ToolBaseSystem {
   }
   return _imported.TryGetValue(name,out entity)?entity:Entity.Null;
  }
- void Reset(){_selected=Entity.Null;_draft=default;_options=default;_copy=_panel=_rotating=_rotationModified=false;_commands.Clear();}
+ void Reset(){_selected=Entity.Null;_draft=default;_options=default;_moving=_copy=_panel=_rotating=_rotationModified=false;_commands.Clear();}
  protected override void OnStopRunning(){if(_panel)UI.HideAmber();Reset();base.OnStopRunning();}
  internal void Command(string value){if(_panel&&!string.IsNullOrEmpty(value))_commands.Enqueue(value);}
  void ClosePanel(){UI.HideAmber();Reset();}
@@ -170,6 +178,7 @@ public partial class AmberTool : ToolBaseSystem {
    side=_draft.Offset.x,height=_draft.Offset.y,forward=_draft.Offset.z,rotation=_draft.Angle,locale=Locale.Active("TLK.Locale"),texts=IndividualLocalization.Texts()});
  }
  Transform Pose(float3 local){
+  if(Assets[_draft.Asset].EndsWith("HeadOnly",StringComparison.Ordinal))local.y+=IndividualAssetRules.HeadHeight;
   var q=quaternion.RotateY(math.radians(_draft.Angle));
   return new Transform{m_Position=_draft.Pivot+math.rotate(q,_draft.Offset+local),m_Rotation=q};
  }
@@ -262,7 +271,11 @@ public partial class AmberTool : ToolBaseSystem {
  void Edit(string value){
   if(value=="close"){ClosePanel();return;}
   if(value=="delete"){Delete(_draft.Box);Delete(_draft.Sign);Delete(_selected);ClosePanel();return;}
-  if(value=="copy"){UI.HideAmber();_panel=false;_copy=true;_selected=Entity.Null;_draft.Box=_draft.Sign=Entity.Null;_commands.Clear();return;}
+  if(value=="copy"||value=="move"){
+   UI.HideAmber();_panel=false;_moving=value=="move";_copy=!_moving;
+   if(_copy){_selected=Entity.Null;_draft.Box=_draft.Sign=Entity.Null;}
+   _commands.Clear();InitializeRaycast();return;
+  }
   var cmd=value.Split(':');
   if(cmd.Length==3&&cmd[0]=="prop"&&int.TryParse(cmd[1],out int slot)&&slot>=0&&slot<Slots().Length){
    if(cmd[2]=="0")_options.Hidden|=1<<slot;else _options.Hidden&=~(1<<slot);
@@ -339,11 +352,16 @@ public partial class AmberTool : ToolBaseSystem {
    if(_panel)Highlight(Pose(float3.zero).m_Position);
    return deps;
   }
+  if(_moving&&!Live(_selected)){Reset();InitializeRaycast();return deps;}
+  if((_moving||_copy)&&cancelAction.WasPressedThisFrame()){
+   if(_moving){_moving=false;_draft=EntityManager.GetComponentData<AmberPlacement>(_selected);Show(true);}else Reset();
+   InitializeRaycast();return deps;
+  }
   if(cancelAction.WasPressedThisFrame()){m_ToolSystem.activeTool=World.GetOrCreateSystemManaged<DefaultToolSystem>();return deps;}
   if(!valid)return deps;
   var point=hit.m_HitPosition;
-  var pick=_copy?Entity.Null:Find(hit.m_HitEntity);
-  if(!_copy&&pick==Entity.Null)pick=Find(owner);
+  var pick=(_copy||_moving)?Entity.Null:Find(hit.m_HitEntity);
+  if(!_copy&&!_moving&&pick==Entity.Null)pick=Find(owner);
   Highlight(pick==Entity.Null?point:EntityManager.GetComponentData<Transform>(pick).m_Position);
   if(!applyAction.WasPressedThisFrame())return deps;
   if(pick!=Entity.Null){_selected=pick;_draft=EntityManager.GetComponentData<AmberPlacement>(pick);if(!EntityManager.HasComponent<AmberOptions>(pick))Migrate(pick);
@@ -351,16 +369,16 @@ public partial class AmberTool : ToolBaseSystem {
    _options=EntityManager.HasComponent<AmberOptions>(pick)?EntityManager.GetComponentData<AmberOptions>(pick):default;}
   else{
    if(Lookup(Assets[_draft.Asset])==Entity.Null){int index=Array.FindIndex(Assets,n=>Lookup(n)!=Entity.Null);if(index<0)return deps;_draft.Asset=index;}
-   if(!_copy){
+   if(!_copy&&!_moving){
     // Use the sign selector for sign slots so users can enable them later.
     _options=new AmberOptions{Signs=new int3(0,-1,-1)};
     var mounts=Slots();
     for(int i=0;i<mounts.Length;i++)
      if(SignRules.Kind(Name(mounts[i].m_Prefab))==0)_options.Hidden|=1<<i;
    }
-   _draft.Pivot=point;if(_copy){var horizontal=_draft.Offset;horizontal.y=0;_draft.Pivot-=math.rotate(quaternion.RotateY(math.radians(_draft.Angle)),horizontal);}Commit();
+   _draft.Pivot=point;if(_copy||_moving){var horizontal=_draft.Offset;horizontal.y=0;_draft.Pivot-=math.rotate(quaternion.RotateY(math.radians(_draft.Angle)),horizontal);}Commit();
   }
-  _copy=false;Show(true);return deps;
+  _moving=_copy=false;InitializeRaycast();Show(true);return deps;
  }
 }
 }

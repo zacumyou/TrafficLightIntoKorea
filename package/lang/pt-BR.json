@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Utiliza o visual selecionado onde existem conexões direita e esquerda. Não altera as fases do sinal. Desligado por padrão. As seleções direita-esquerda aplicam-se progressivamente à cidade atual uma vez pronta. As seleções ausentes ou incompatíveis mantêm o visual existente. As malhas infantis são incluídas independentemente da probabilidade ou do grupo de aleatorização. São excluídas as estruturas animadas não suportadas. Aplica-se também quando duas estradas de saída distintas diferem em pelo menos 35 graus, incluindo apenas as abordagens direita/esquerda. As cópias distantes exigem espaço para os pedestres livre de largura de faixa do veículo.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Aplicar automaticamente sinais coreanos em novas junções rodoviárias",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Aplique sinais coreanos quando a construção cria uma junção de estrada com três ou mais braços. As junções existentes permanecem inalteradas.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Incluir cruzamentos onde cada via tem até duas faixas",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Incluir cruzamentos onde cada via tem até duas faixas",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Esconde duplicado à esquerda (ON = tráfego à direita apenas)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Esconde um sinal de veículo substituído apenas quando um substituto correspondente permanece à sua direita. Os sinais apenas para pedestres e os pares incertos permanecem visíveis. Aplica-se durante o jogo; desligado por padrão.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Habilitar todos",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Idioma do mod",
   "TLK.GameLanguage": "Usar idioma do jogo",
   "TLK.Locale": "pt-BR",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Ações"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Ações",
+  "TLK.Individual.Mount0": "Só o foco",
+  "TLK.Individual.Mount1": "Padrão",
+  "TLK.Individual.Mount2": "2 luzes",
+  "TLK.Individual.MoveSignal": "Mover"
 }

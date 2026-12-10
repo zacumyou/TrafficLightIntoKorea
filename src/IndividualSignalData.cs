@@ -41,11 +41,39 @@ public partial class IndividualSignalData:GameSystemBase {
   var position=t.m_Position;position.y=legacy||previous?position.y+heightOffset:0;
   return Hash((legacy||previous?"":"S3|")+node+"|"+asset.name+"|"+Point(position)+"|"+Point(forward));
  }
+ private bool _hasUnanchoredSaveRecords;
+ private readonly Dictionary<string,List<SignalChoice>> _savedSources=new Dictionary<string,List<SignalChoice>>();
+ private void RememberSource(SignalChoice c,Entity owner,Entity source){
+  var t=EntityManager.GetComponentData<Transform>(source);
+  var f=math.rotate(t.m_Rotation,new float3(0,0,1));
+  c.sourceNode=NodeKey(owner);c.sourcePose=new[]{t.m_Position.x,t.m_Position.z,f.x,f.z};
+ }
+ private SignalChoice MatchSource(Entity owner,Entity source,string key){
+  var node=NodeKey(owner);var t=EntityManager.GetComponentData<Transform>(source);
+  var f=math.rotate(t.m_Rotation,new float3(0,0,1));
+  SignalChoice match=null;
+  if(node==null||!_savedSources.TryGetValue(node,out var group))return null;
+  foreach(var c in group){
+   var p=c.sourcePose;
+   if(c.sourceNode!=node||p==null||p.Length!=4||math.distancesq(t.m_Position.xz,new float2(p[0],p[1]))>.0625f||math.distancesq(f.xz,new float2(p[2],p[3]))>.0025f)continue;
+   if(match!=null)return null;
+   match=c;
+  }
+  if(match==null)return null;
+  if(EntityManager.HasBuffer<Game.Objects.SubObject>(owner))foreach(var item in EntityManager.GetBuffer<Game.Objects.SubObject>(owner,true)){
+   var e=item.m_SubObject;
+   if(e==source||!EntityManager.HasComponent<TrafficLight>(e)||EntityManager.HasComponent<KoreanSignalClone>(e)||!EntityManager.HasComponent<Transform>(e))continue;
+   var other=EntityManager.GetComponentData<Transform>(e);
+   if(math.distancesq(other.m_Position.xz,new float2(match.sourcePose[0],match.sourcePose[1]))<=.0625f&&math.distancesq(math.rotate(other.m_Rotation,new float3(0,0,1)).xz,f.xz)<.01f)return null;
+  }
+  _choices.Remove(match.key);match.key=key;_choices[key]=match;return match;
+ }
  internal SignalChoice Get(Entity owner,Entity source){
   if(_choices.Count==0)return null;RuntimeDiagnostics.Count("settings.lookup");
-  var key=Key(owner,source);if(key==null)return null;if(_choices.TryGetValue(key,out var c))return c;
+  var key=Key(owner,source);if(key==null)return null;if(_choices.TryGetValue(key,out var c)){if(c.sourcePose==null)RememberSource(c,owner,source);return c;}
   // Probe old height-sensitive hashes once per stable identity, never per rendered frame.
-  if(!_legacyChoiceProbed.Add(key))return null;
+  if(!_legacyChoiceProbed.Add(key))return null;var anchored=MatchSource(owner,source,key);if(anchored!=null)return anchored;
+  if(!_hasUnanchoredSaveRecords)return null;
   SignalChoice found=null;string foundKey=null;
   var transform=EntityManager.GetComponentData<Transform>(source);
   World.GetExistingSystemManaged<PrefabSystem>().TryGetPrefab<PrefabBase>(EntityManager.GetComponentData<PrefabRef>(source).m_Prefab,out var prefab);
@@ -57,29 +85,59 @@ public partial class IndividualSignalData:GameSystemBase {
    if(foundKey!=null&&foundKey!=old){RuntimeDiagnostics.Event("Ambiguous legacy signal identity; settings retained without applying");return null;}
    found=candidate;foundKey=old;
   }
+  // Older S3 files have only a hash. Probe adjacent 10 cm cells on the same node and heading.
+  if(found==null&&nodes[0]!=null&&prefab!=null){
+   var center=transform.m_Position;center.y=0;
+   for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
+    if(x==0&&z==0)continue;
+    var old=Hash("S3|"+nodes[0]+"|"+prefab.name+"|"+Point(center+new float3(x*.1f,0,z*.1f))+"|"+direction);
+    if(!_choices.TryGetValue(old,out var candidate)||candidate.sourcePose!=null||candidate.manualPosition==null&&candidate.nearMove==null)continue;
+    if(found!=null)return null;
+    found=candidate;foundKey=old;
+   }
+   if(found!=null&&EntityManager.HasBuffer<Game.Objects.SubObject>(owner))foreach(var item in EntityManager.GetBuffer<Game.Objects.SubObject>(owner,true)){
+    var e=item.m_SubObject;
+    if(e!=source&&EntityManager.HasComponent<TrafficLight>(e)&&!EntityManager.HasComponent<KoreanSignalClone>(e)&&EntityManager.HasComponent<Transform>(e)&&math.distancesq(EntityManager.GetComponentData<Transform>(e).m_Position.xz,center.xz)<.1f)return null;
+   }
+  }
   if(found==null)return null;
+  RememberSource(found,owner,source);
   _choices.Remove(foundKey);found.key=key;_choices[key]=found;
-  RuntimeDiagnostics.Event("Migrated height-sensitive signal choice to stable identity");return found;
+  RuntimeDiagnostics.Event("Migrated legacy signal choice to stable identity");return found;
  }
- internal bool Set(Entity owner,Entity source,string action,string asset,bool far){if(!_ready)return false;var key=Key(owner,source);if(key==null)return false;if(!_choices.TryGetValue(key,out var c)){var old=Get(owner,source);c=new SignalChoice{key=key,nearRoadName=old?.nearRoadName??"",farRoadName=old?.farRoadName??"",nearAsset=old?.nearAsset??"",farAsset=old?.farAsset??"",farMode=old?.farMode??-1,nearHidden=old?.nearHidden??false,nearSigns=old?.nearSigns,farSigns=old?.farSigns,nearProps=old?.nearProps,nearOffset=old?.nearOffset??0,nearRotation=old?.nearRotation??0,nearLateral=old?.nearLateral??0,farOffset=old?.farOffset??0,farRotation=old?.farRotation??0,farLateral=old?.farLateral??0,manualPosition=old?.manualPosition,manualRotation=old?.manualRotation,farProps=old?.farProps};}
+ internal bool Set(Entity owner,Entity source,string action,string asset,bool far){if(!_ready)return false;var key=Key(owner,source);if(key==null)return false;if(!_choices.TryGetValue(key,out var c)){var old=Get(owner,source);c=new SignalChoice{key=key,nearRoadName=old?.nearRoadName??"",farRoadName=old?.farRoadName??"",nearAsset=old?.nearAsset??"",farAsset=old?.farAsset??"",farMode=old?.farMode??-1,nearHidden=old?.nearHidden??false,nearSigns=old?.nearSigns,farSigns=old?.farSigns,nearProps=old?.nearProps,nearOffset=old?.nearOffset??0,nearRotation=old?.nearRotation??0,nearLateral=old?.nearLateral??0,farOffset=old?.farOffset??0,farRotation=old?.farRotation??0,farLateral=old?.farLateral??0,nearMove=old?.nearMove,joinWalk=old?.joinWalk??false,manualPosition=old?.manualPosition,manualRotation=old?.manualRotation,farProps=old?.farProps};}
   if(action=="hideNear"&&!far){if(!(World.GetExistingSystemManaged<FarSignalSystem>()?.DisplayReady(source)??false))return false;c.nearHidden=true;c.farMode=1;}else if(action=="restoreNear"&&far)c.nearHidden=false;else
-  if(action=="offset"||action=="rotation"||action=="lateral"){if(!float.TryParse(asset,System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var offset)||float.IsNaN(offset)||float.IsInfinity(offset))return false;if(far){if(action=="rotation")c.farRotation=FarOffsetRules.FarRotation(offset);else if(action=="lateral")c.farLateral=FarOffsetRules.Clamp(offset);else c.farOffset=FarOffsetRules.Clamp(offset);}else{if(action=="rotation")c.nearRotation=FarOffsetRules.Rotation(offset);else if(action=="lateral")c.nearLateral=FarOffsetRules.Clamp(offset);else c.nearOffset=FarOffsetRules.Clamp(offset);}_choices[key]=c;if(far)World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(owner);else{var approach=World.GetExistingSystemManaged<ApproachSignalSystem>();if(approach!=null&&!approach.RefreshPlacement(owner,source))approach.RefreshOwner(owner);}return true;}
-  else if(action=="asset"){if(!Allowed().Contains(asset)||!Catalog.Entries.TryGetValue(asset,out var candidate)||!EntityManager.HasComponent<TrafficLightData>(candidate))return false;if(far)c.farAsset=asset;else c.nearAsset=asset;}
+  if(action=="offset"||action=="rotation"||action=="lateral"){if(!float.TryParse(asset,System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var offset)||float.IsNaN(offset)||float.IsInfinity(offset))return false;if(far){if(action=="rotation")c.farRotation=FarOffsetRules.FarRotation(offset);else if(action=="lateral")c.farLateral=FarOffsetRules.Clamp(offset);else c.farOffset=FarOffsetRules.Clamp(offset);}else{if(action=="rotation")c.nearRotation=FarOffsetRules.Rotation(offset);else if(action=="lateral")c.nearLateral=FarOffsetRules.Clamp(offset);else c.nearOffset=FarOffsetRules.Clamp(offset);}RememberSource(c,owner,source);_choices[key]=c;if(far)World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(owner);else{var approach=World.GetExistingSystemManaged<ApproachSignalSystem>();if(approach!=null&&!approach.RefreshPlacement(owner,source))approach.RefreshOwner(owner);}return true;}
+  else if(action=="asset"){if(!AssetAllowed(asset)||!Catalog.Entries.TryGetValue(asset,out var candidate)||!EntityManager.HasComponent<TrafficLightData>(candidate))return false;if(far)c.farAsset=asset;else c.nearAsset=asset;}
   else if(action=="reset"){if(far)c.farAsset="";else c.nearAsset="";}
   else if(action=="add"){if(EntityManager.GetComponentData<TrafficLight>(source).m_GroupMask0==0)return false;c.manualPosition=null;c.manualRotation=null;c.farMode=1;}else if(action=="delete"&&far){c.farMode=0;c.nearHidden=false;}else if(action=="auto"){c.farMode=-1;c.manualPosition=null;c.manualRotation=null;}else return false;
-  _choices[key]=c;HasForcedFar=_choices.Values.Any(x=>x.farMode==1);World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshOwner(owner);World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(owner);return true;
+  RememberSource(c,owner,source);_choices[key]=c;HasForcedFar=_choices.Values.Any(x=>x.farMode==1);World.GetExistingSystemManaged<ApproachSignalSystem>()?.RefreshOwner(owner);World.GetExistingSystemManaged<FarSignalSystem>()?.RefreshOwner(owner);return true;
  }
  internal string SignSelection(Entity owner,Entity source,bool far,int kind){var c=Get(owner,source);var list=far?c?.farSigns:c?.nearSigns;return list!=null&&kind>0&&kind<=list.Length?list[kind-1]??"auto":"auto";}
- internal bool SetSign(Entity owner,Entity source,bool far,int kind,string name){if(!_ready||kind<1||kind>3||name!="auto"&&name!="none"&&SignRules.Kind(name)!=kind)return false;var key=Key(owner,source);if(key==null)return false;var c=Get(owner,source);if(c==null)c=new SignalChoice{key=key};else if(c.key!=key)c=new SignalChoice{key=key,nearRoadName=c.nearRoadName,farRoadName=c.farRoadName,nearAsset=c.nearAsset,farAsset=c.farAsset,farMode=c.farMode,nearHidden=c.nearHidden,nearSigns=c.nearSigns,farSigns=c.farSigns,nearProps=c.nearProps,nearOffset=c.nearOffset,nearRotation=c.nearRotation,nearLateral=c.nearLateral,farOffset=c.farOffset,farRotation=c.farRotation,farLateral=c.farLateral,manualPosition=c.manualPosition,manualRotation=c.manualRotation,farProps=c.farProps};var old=far?c.farSigns:c.nearSigns;var list=new[]{"auto","auto","auto"};if(old!=null)Array.Copy(old,list,Math.Min(3,old.Length));list[kind-1]=name;if(far)c.farSigns=list;else c.nearSigns=list;_choices[key]=c;World.GetExistingSystemManaged<TrafficSignSystem>()?.RefreshOwner(owner);RuntimeDiagnostics.Event("Individual sign key="+key+" far="+far+" kind="+kind+" value="+name);return true;}
+ internal bool SetSign(Entity owner,Entity source,bool far,int kind,string name){if(!_ready||kind<1||kind>3||name!="auto"&&name!="none"&&SignRules.Kind(name)!=kind)return false;var key=Key(owner,source);if(key==null)return false;var c=Get(owner,source);if(c==null)c=new SignalChoice{key=key};else if(c.key!=key)c=new SignalChoice{key=key,nearRoadName=c.nearRoadName,farRoadName=c.farRoadName,nearAsset=c.nearAsset,farAsset=c.farAsset,farMode=c.farMode,nearHidden=c.nearHidden,nearSigns=c.nearSigns,farSigns=c.farSigns,nearProps=c.nearProps,nearOffset=c.nearOffset,nearRotation=c.nearRotation,nearLateral=c.nearLateral,farOffset=c.farOffset,farRotation=c.farRotation,farLateral=c.farLateral,nearMove=c.nearMove,joinWalk=c.joinWalk,manualPosition=c.manualPosition,manualRotation=c.manualRotation,farProps=c.farProps};var old=far?c.farSigns:c.nearSigns;var list=new[]{"auto","auto","auto"};if(old!=null)Array.Copy(old,list,Math.Min(3,old.Length));list[kind-1]=name;if(far)c.farSigns=list;else c.nearSigns=list;RememberSource(c,owner,source);_choices[key]=c;World.GetExistingSystemManaged<TrafficSignSystem>()?.RefreshOwner(owner);RuntimeDiagnostics.Event("Individual sign key="+key+" far="+far+" kind="+kind+" value="+name);return true;}
+ internal bool AssetAllowed(string name){
+  var settings=Mod.Settings;
+  if(settings==null||string.IsNullOrEmpty(name)||!Catalog.Entries.ContainsKey(name)||
+     name.StartsWith("NA_")||name.StartsWith("EU_"))return false;
+  if(Catalog.Vehicles.Contains(name)&&IndividualAssetRules.KoreanVehicle(name))return true;
+  if(name==settings.StraightLeftVehicleAsset||name==settings.StraightLeftCrosswalkAsset)return true;
+  foreach(var source in SourceNames.All)if(name==settings.Selection(source))return true;
+  return DirectionalTargetNames.Parse(settings.IndividualAssets).Contains(name);
+ }
  internal string[] Allowed(){var set=new HashSet<string>(StringComparer.Ordinal);var settings=Mod.Settings;if(settings==null)return new string[0];foreach(var source in SourceNames.All)set.Add(settings.Selection(source));foreach(var extra in DirectionalTargetNames.Parse(settings.IndividualAssets))set.Add(extra);set.Add(settings.StraightLeftVehicleAsset);set.Add(settings.StraightLeftCrosswalkAsset);foreach(var name in Catalog.Vehicles)if(IndividualAssetRules.KoreanVehicle(name))set.Add(name);set.RemoveWhere(x=>string.IsNullOrEmpty(x)||!Catalog.Entries.ContainsKey(x)||x.StartsWith("NA_")||x.StartsWith("EU_"));var result=set.ToArray();Array.Sort(result,StringComparer.Ordinal);return result;}
  internal Entity Target(Entity owner,Entity source,Entity fallback,bool far)=>Target(owner,Get(owner,source),fallback,far);
- internal Entity Target(Entity owner,SignalChoice choice,Entity fallback,bool far){string name=far?choice?.farAsset:choice?.nearAsset;if(string.IsNullOrEmpty(name)||!Allowed().Contains(name)||!Catalog.Entries.TryGetValue(name,out var asset)||!EntityManager.HasComponent<TrafficLightData>(asset))return ApplyAccessories(owner,choice,fallback,far);
+ internal Entity Target(Entity owner,SignalChoice choice,Entity fallback,bool far){string name=far?choice?.farAsset:choice?.nearAsset;if(string.IsNullOrEmpty(name)||!AssetAllowed(name)||!Catalog.Entries.TryGetValue(name,out var asset)||!EntityManager.HasComponent<TrafficLightData>(asset))return ApplyAccessories(owner,choice,fallback,far);
   // Visual selection does not change the original traffic simulation or its masks.
-  var proxy=World.GetExistingSystemManaged<OverrideSystem>().RegularProxy(asset);return ApplyAccessories(owner,choice,proxy==Entity.Null?fallback:proxy,far);
+  var over=World.GetExistingSystemManaged<OverrideSystem>();var proxy=over.RegularProxy(asset);if(proxy==Entity.Null)over.AwaitDisplay(asset,owner);return ApplyAccessories(owner,choice,proxy==Entity.Null?fallback:proxy,far);
+ }
+ internal float DisplayLift(Entity display,string name){
+  float lift=Catalog.Lift(name);
+  if(lift==0||display==Entity.Null||!Catalog.Entries.TryGetValue(name,out var expected))return 0;
+  return display==expected||World.GetExistingSystemManaged<OverrideSystem>().VisualSource(display)==expected?lift:0;
  }
  protected override void OnCreate(){base.OnCreate();GameManager.instance.onGameSaveLoad+=Saved;}
  protected override void OnDestroy(){GameManager.instance.onGameSaveLoad-=Saved;base.OnDestroy();}
- protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose p,GameMode m){_ready=false;_saving=false;_readFailed=false;_retainedNodes.Clear();_bulkFar.Clear();_restoreState.Clear();_restoreScan=null;_restorePass=0;_restored=0;_stalledPasses=0;SaveStatus="";SaveProblem="";HasForcedFar=false;_choices.Clear();_legacyChoiceProbed.Clear();_snapshot=null;_savedNodes.Clear();_loadId=null;base.OnGamePreload(p,m);}
+ protected override void OnGamePreload(Colossal.Serialization.Entities.Purpose p,GameMode m){_ready=false;_saving=false;_readFailed=false;_retainedNodes.Clear();_bulkFar.Clear();_restoreState.Clear();_restoreScan=null;_restorePass=0;_restored=0;_stalledPasses=0;SaveStatus="";SaveProblem="";HasForcedFar=false;_choices.Clear();_savedSources.Clear();_hasUnanchoredSaveRecords=false;_legacyChoiceProbed.Clear();_snapshot=null;_savedNodes.Clear();_loadId=null;base.OnGamePreload(p,m);}
  protected override void OnGameLoaded(Colossal.Serialization.Entities.Context context){base.OnGameLoaded(context);_loadId=context.instigatorGuid.ToString();RuntimeDiagnostics.Event("Individual sidecar load ID="+_loadId);}
  private static string Folder=>Path.Combine(UnityEngine.Application.persistentDataPath,"ModsData","TrafficLightIntoKorea","IndividualSignals");
  private static string FileFor(string id){if(string.IsNullOrEmpty(id)||id.Any(c=>!Uri.IsHexDigit(c)&&c!='-'))throw new InvalidDataException("Invalid save identifier");return Path.Combine(Folder,id+".json");}
@@ -87,6 +145,11 @@ public partial class IndividualSignalData:GameSystemBase {
   try{var file=FileFor(_loadId);var data=SidecarStorage.Read(file,out var recovered);if(data==null){SaveStatus=Locale.Active("TLK.Save.NoFile");RuntimeDiagnostics.Event("Individual sidecar missing: "+file+"; local/cloud transfer requires matching JSON");return;}if(recovered){SaveStatus=Locale.Active("TLK.Save.Recovered");RuntimeDiagnostics.Event("Individual sidecar recovered from backup: "+file);}
    // Older Unity JSON files omit empty arrays. An absent signals array is valid.
    foreach(var c in data.signals??new SignalChoice[0])if(c!=null&&!string.IsNullOrEmpty(c.key)&&c.farMode>=-1&&c.farMode<=1)_choices[c.key]=c;
+   _hasUnanchoredSaveRecords=_choices.Values.Any(record=>record.sourcePose==null||string.IsNullOrEmpty(record.sourceNode));
+   foreach(var saved in _choices.Values)if(!string.IsNullOrEmpty(saved.sourceNode)){
+    if(!_savedSources.TryGetValue(saved.sourceNode,out var group))_savedSources[saved.sourceNode]=group=new List<SignalChoice>();
+    group.Add(saved);
+   }
    foreach(var key in data.retainedNodes??new string[0])if(!string.IsNullOrEmpty(key))_retainedNodes.Add(key);
    _restoreState.Load(data.nodes,data.dormantNodes);_bulkFar.Load(data.nearOnlyNodes);
    HasForcedFar=_choices.Values.Any(x=>x.farMode==1);_restorePass=0;_restored=0;_stalledPasses=0;_nextRestore=0;

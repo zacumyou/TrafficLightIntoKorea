@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "직진과 좌회전 연결이 모두 있는 접근로에 선택한 외형을 표시합니다. 실제 신호 순서는 바꾸지 않습니다. 기본 OFF. 직좌 선택은 준비되면 현재 도시에도 순차 적용합니다. 선택하지 않거나 호환되지 않으면 기존 외형을 유지합니다. 하위 메시를 확률·랜덤 그룹과 무관하게 모두 합칩니다. 지원하지 않는 애니메이션 구성은 제외합니다. 서로 다른 출구 방향이 35도 이상 벌어져도 적용합니다(좌·우회전만 가능한 접근로 포함). 건너편 복제본은 차량 차로 폭을 침범하지 않는 보행 공간에만 배치합니다.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "새 도로 교차로에 자동 적용",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "도로를 지어 새 삼거리나 사거리가 생기면 한국식 신호등을 적용합니다. 기존 교차로에는 영향을 주지 않습니다.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "왕복 2차로 이하 도로끼리도 자동 적용",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "연결된 모든 도로가 양방향 합계 2차로 이하인 새 교차로에도 적용합니다.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "왼쪽 중복 신호등 숨김 (ON = 우측통행에서만)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "우측통행에서 오른쪽 대체 신호등이 있는 왼쪽 중복 신호등을 숨깁니다. 보행자 전용은 유지합니다.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "전체 활성화",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "모드 언어",
   "TLK.GameLanguage": "게임 언어 따르기",
   "TLK.Locale": "ko-KR",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "작업"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "작업",
+  "TLK.Individual.Mount0": "헤드 단독",
+  "TLK.Individual.Mount1": "기본형",
+  "TLK.Individual.Mount2": "2구",
+  "TLK.Individual.MoveSignal": "마우스로 이동"
 }

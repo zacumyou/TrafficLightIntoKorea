@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "直進と左折の接続がある進入路に指定の外観を表示。信号の順序は変更しません。初期値OFF。直進・左折アセットは準備後に現在の都市にも順次反映。未選択・非対応なら既存の外観を維持。子メッシュは確率・ランダムグループを無視して統合。未対応のアニメーション構成は除外。 異なる出口方向が35度以上離れる場合も適用（左右折のみも含む）。対岸の複製は車両レーン幅に重ならない歩行空間に配置。",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "新しい道路交差点に韓国信号を自動的に適用する",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "建設が3つ以上の腕を持つ道路交差点を作り出すとき 韓国信号を適用します 既存の交差点は変わらない.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "全道路が往復合計2車線以下の交差点も含める",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "全道路が往復合計2車線以下の交差点も含める",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "左側の重複信号を隠す（ON = 右側通行のみ）",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "同じ進行方向の右側に置換信号がある場合のみ左側を非表示。歩行者専用と不明な組は維持。プレイ中に反映、初期値OFF。",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "すべて有効",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "MOD の言語",
   "TLK.GameLanguage": "ゲームの言語に合わせる",
   "TLK.Locale": "ja-JP",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "操作"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "操作",
+  "TLK.Individual.Mount0": "灯器のみ",
+  "TLK.Individual.Mount1": "標準",
+  "TLK.Individual.Mount2": "2灯",
+  "TLK.Individual.MoveSignal": "移動"
 }

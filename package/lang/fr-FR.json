@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Utilise le visuel sélectionné où les connexions droite et gauche existent toutes les deux. Ne modifie pas les phases du signal. Par défaut désactivé. Les sélections droite-gauche s'appliquent progressivement à la ville actuelle une fois prête. Les sélections manquantes ou incompatibles conservent le visuel existant. Les mailles d'enfants sont incluses indépendamment du groupe de probabilité ou de randomisation. Les structures animées non prises en charge sont exclues. Il s'applique également lorsque deux sorties distinctes diffèrent d'au moins 35 degrés, y compris uniquement les approches gauche/droite. Les exemplaires éloignés nécessitent un espace pour les piétons à l'écart de la largeur de la voie du véhicule.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Appliquer automatiquement les signaux coréens aux nouveaux carrefours routiers",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Appliquez des signaux coréens lorsque la construction crée un carrefour avec trois ou plusieurs bras. Les jonctions existantes sont inchangées.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Inclure les carrefours où chaque route a deux voies au maximum",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Inclure les carrefours où chaque route a deux voies au maximum",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Cacher le double à gauche (ON = trafic à droite seulement)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Ne cache un signal de véhicule remplacé que lorsqu'un remplaçant correspondant reste à sa droite. Les signaux réservés aux piétons et les paires incertaines restent visibles. S'applique pendant le jeu; désactivation par défaut.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Activer tout",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Langue du mod",
   "TLK.GameLanguage": "Langue du jeu",
   "TLK.Locale": "fr-FR",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Actions"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Actions",
+  "TLK.Individual.Mount0": "Tête seule",
+  "TLK.Individual.Mount1": "Standard",
+  "TLK.Individual.Mount2": "2 feux",
+  "TLK.Individual.MoveSignal": "Déplacer"
 }

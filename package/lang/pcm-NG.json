@@ -52,6 +52,8 @@
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.StraightLeftCrosswalkAsset]": "Show this asset where traffic fit go straight and turn left. Signal phase no change. Default na off. Once ready, choices go apply small-small. If asset miss or no fit work, old one go stay. Include all child mesh regardless of chance or group. No use unsupported animated structure.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Use Korean lights for new road junction dem",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.AutoNewRoadJunctions]": "Apply Korean lights when new road junction get three or more arms. Old junction dem no change.",
+  "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Include junction wey every road get two lanes or less",
+  "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.IncludeSmallJunctions]": "Include junction wey every road get two lanes or less",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Hide duplicate for left (for traffic wey keep right only)",
   "Options.OPTION_DESCRIPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.HideLeftReplacedLights]": "Hide replaced motor light only if matching light still dey on im right. Light for pedestrian only go remain.",
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.EnableAll]": "Turn all on",
@@ -319,5 +321,9 @@
   "Options.OPTION[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Settings.Language]": "Language for this mod",
   "TLK.GameLanguage": "Use game language",
   "TLK.Locale": "pcm-NG",
-  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Wetin you fit do"
+  "Options.GROUP[TrafficLightIntoKorea.TrafficLightIntoKorea.Mod.Actions]": "Wetin you fit do",
+  "TLK.Individual.Mount0": "Head only",
+  "TLK.Individual.Mount1": "Normal",
+  "TLK.Individual.Mount2": "2 lights",
+  "TLK.Individual.MoveSignal": "Move"
 }
