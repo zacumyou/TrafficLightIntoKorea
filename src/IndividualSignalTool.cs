@@ -1,3 +1,4 @@
+using static TrafficLightIntoKorea.KoreanJunctionSystem;
 using System;using Game;using Game.Common;using Game.Objects;using Game.Prefabs;using Game.Tools;using Unity.Entities;using Unity.Jobs;
 namespace TrafficLightIntoKorea {
 public struct IndividualSignalLink:IComponentData {public Entity Source,Owner;public bool Far;}
@@ -22,7 +23,7 @@ public partial class IndividualSignalTool:ToolBaseSystem {
    if(applyAction.WasPressedThisFrame()){
     Hover(Entity.Null);
     ui.Open(e,link);
-    if(ui.Opened)_editedSignal=link;
+    if(ui.Opened){_editedSignal=link;Sound(Cue.Select);}
     return deps;
    }
    // A model swap can replace the display entity while the panel is open.

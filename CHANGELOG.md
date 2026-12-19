@@ -1,3 +1,15 @@
+# 2.3.81
+
+• 신호등과 점멸등을 선택하거나 배치·이동·삭제할 때 게임 효과음이 들립니다.
+• 개별 편집 시 선택한 신호등의 직진·좌회전 경로와 관련 횡단보도만 표시합니다. 주의가 필요한 경로는 흐린 점선으로 구분합니다.
+• 도시를 불러온 뒤 표지판 목록이 비어 있는 문제를 개선했습니다.
+• 신호등이 많은 도시에서 교차로를 편집하거나 철거할 때 처리 부담을 줄였습니다.
+
+• Added game sounds when selecting, placing, moving or removing traffic lights and flashing lights.
+• The individual editor now highlights only the selected signal’s straight and left-turn paths and associated crossings. Faint dashed lines mark paths that require caution.
+• Improved sign loading to prevent empty sign lists after opening a city.
+• Reduced processing when editing or removing junctions in cities with many traffic lights.
+
 # 2.3.77
 
 • 개별 편집에서 SS 신호등과 헤드 단독형을 고를 수 있습니다. 설치한 신호등은 마우스로 옮길 수 있고 점멸등은 배치 구성을 복사할 수 있습니다.

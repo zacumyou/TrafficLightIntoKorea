@@ -1,3 +1,4 @@
+using static TrafficLightIntoKorea.KoreanJunctionSystem;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -270,7 +271,7 @@ public partial class AmberTool : ToolBaseSystem {
  }
  void Edit(string value){
   if(value=="close"){ClosePanel();return;}
-  if(value=="delete"){Delete(_draft.Box);Delete(_draft.Sign);Delete(_selected);ClosePanel();return;}
+  if(value=="delete"){Delete(_draft.Box);Delete(_draft.Sign);Delete(_selected);Sound(Cue.Remove);ClosePanel();return;}
   if(value=="copy"||value=="move"){
    UI.HideAmber();_panel=false;_moving=value=="move";_copy=!_moving;
    if(_copy){_selected=Entity.Null;_draft.Box=_draft.Sign=Entity.Null;}
@@ -354,7 +355,7 @@ public partial class AmberTool : ToolBaseSystem {
   }
   if(_moving&&!Live(_selected)){Reset();InitializeRaycast();return deps;}
   if((_moving||_copy)&&cancelAction.WasPressedThisFrame()){
-   if(_moving){_moving=false;_draft=EntityManager.GetComponentData<AmberPlacement>(_selected);Show(true);}else Reset();
+   Sound(Cue.Cancel);if(_moving){_moving=false;_draft=EntityManager.GetComponentData<AmberPlacement>(_selected);Show(true);}else Reset();
    InitializeRaycast();return deps;
   }
   if(cancelAction.WasPressedThisFrame()){m_ToolSystem.activeTool=World.GetOrCreateSystemManaged<DefaultToolSystem>();return deps;}
@@ -368,7 +369,7 @@ public partial class AmberTool : ToolBaseSystem {
    _draft=EntityManager.GetComponentData<AmberPlacement>(pick);
    _options=EntityManager.HasComponent<AmberOptions>(pick)?EntityManager.GetComponentData<AmberOptions>(pick):default;}
   else{
-   if(Lookup(Assets[_draft.Asset])==Entity.Null){int index=Array.FindIndex(Assets,n=>Lookup(n)!=Entity.Null);if(index<0)return deps;_draft.Asset=index;}
+   if(Lookup(Assets[_draft.Asset])==Entity.Null){int index=Array.FindIndex(Assets,n=>Lookup(n)!=Entity.Null);if(index<0){Sound(Cue.Fail);return deps;}_draft.Asset=index;}
    if(!_copy&&!_moving){
     // Use the sign selector for sign slots so users can enable them later.
     _options=new AmberOptions{Signs=new int3(0,-1,-1)};
@@ -378,6 +379,7 @@ public partial class AmberTool : ToolBaseSystem {
    }
    _draft.Pivot=point;if(_copy||_moving){var horizontal=_draft.Offset;horizontal.y=0;_draft.Pivot-=math.rotate(quaternion.RotateY(math.radians(_draft.Angle)),horizontal);}Commit();
   }
+  if(Live(_selected))Sound(pick!=Entity.Null?Cue.Select:_moving?Cue.Move:Cue.Place);
   _moving=_copy=false;InitializeRaycast();Show(true);return deps;
  }
 }

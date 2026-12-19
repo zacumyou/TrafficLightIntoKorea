@@ -41,6 +41,7 @@ public partial class FarSignalSystem {
  }
 }
 public partial class IndividualSignalTool {
+ readonly HashSet<int> _overlayRoads=new HashSet<int>();
  void DrawSignalGroups(IndividualSignalLink link,Entity walk,bool preview){
   var em=EntityManager;
   if(!em.HasBuffer<Game.Net.SubLane>(link.Owner)||!em.HasComponent<TrafficLight>(link.Source))return;
@@ -54,6 +55,12 @@ public partial class IndividualSignalTool {
    var shown=em.GetComponentData<PrefabRef>(display).m_Prefab;
    if(em.HasComponent<TrafficLightData>(shown)&&((int)em.GetComponentData<TrafficLightData>(shown).m_Type&12)==0)people=0;
   }
+  if(!em.HasComponent<Transform>(link.Source))return;
+  var source=em.GetComponentData<Transform>(link.Source);
+  int road=-1;
+  if(cars!=0)SignalApproach.Try(em,link.Owner,source,out road,out _,_overlayRoads);
+  var anchor=walk!=Entity.Null?walk:link.Far&&!preview?display:link.Source;
+  var point=em.HasComponent<Transform>(anchor)?em.GetComponentData<Transform>(anchor).m_Position:source.m_Position;
   var overlay=World.GetOrCreateSystemManaged<Overlay>();var buffer=overlay.GetBuffer(out var wait);wait.Complete();
   var blue=new Color(.12f,.71f,1f,.83f);var green=new Color(.19f,1f,.51f,.95f);
   const Overlay.StyleFlags style=Overlay.StyleFlags.Projected;
@@ -61,16 +68,32 @@ public partial class IndividualSignalTool {
   foreach(var sub in em.GetBuffer<Game.Net.SubLane>(link.Owner,true)){
    var lane=sub.m_SubLane;
    if(!em.HasComponent<Game.Net.LaneSignal>(lane)||!em.HasComponent<Game.Net.Curve>(lane)||em.HasComponent<Deleted>(lane)||em.HasComponent<Temp>(lane))continue;
-   int mask=em.GetComponentData<Game.Net.LaneSignal>(lane).m_GroupMask;
+   if(em.HasComponent<Game.Net.MasterLane>(lane))continue;
+   var geometry=em.GetComponentData<Game.Net.Curve>(lane);
+   var curve=geometry.m_Bezier;
    bool ped=em.HasComponent<Game.Net.PedestrianLane>(lane);
-   if(ped){if((people&mask)==0||(em.GetComponentData<Game.Net.PedestrianLane>(lane).m_Flags&Game.Net.PedestrianLaneFlags.Crosswalk)==0)continue;}
-   else if((cars&mask)==0||!em.HasComponent<Game.Net.CarLane>(lane))continue;
-   var curve=em.GetComponentData<Game.Net.Curve>(lane).m_Bezier;var color=ped?green:blue;
+   bool dashed=false;
+   if(ped){
+    int mask=em.GetComponentData<Game.Net.LaneSignal>(lane).m_GroupMask;
+    if((people&mask)==0||(em.GetComponentData<Game.Net.PedestrianLane>(lane).m_Flags&Game.Net.PedestrianLaneFlags.Crosswalk)==0)continue;
+    if(math.min(math.distancesq(point.xz,curve.a.xz),math.distancesq(point.xz,curve.d.xz))>16f)continue;
+   }else{
+    if(road<0||!em.HasComponent<Game.Net.CarLane>(lane)||!em.HasComponent<Game.Net.Lane>(lane))continue;
+    var path=em.GetComponentData<Game.Net.Lane>(lane);
+    if(path.m_StartNode.GetOwnerIndex()!=road||!LaneTopology.ConnectsLiveRoads(_overlayRoads,path))continue;
+    var flags=em.GetComponentData<Game.Net.CarLane>(lane).m_Flags;
+    var start=math.normalizesafe((curve.b-curve.a).xz);
+    var end=math.normalizesafe((curve.d-curve.c).xz);
+    if(MovementGeometry.Classify(flags,math.dot(start,end),start.x*end.y-start.y*end.x)==0)continue;
+    dashed=(flags&Game.Net.CarLaneFlags.Unsafe)!=0;
+   }
+   var color=ped?green:dashed?new Color(.08f,.43f,.65f,.38f):blue;
+   int steps=dashed?math.clamp((int)math.ceil(geometry.m_Length/2.4f),2,48)*2:12;
    var last=curve.a;
-   for(int i=1;i<=12;i++){
-    float t=i/12f,u=1-t;
+   for(int i=1;i<=steps;i++){
+    float t=(float)i/steps,u=1-t;
     var next=u*u*u*curve.a+3*u*u*t*curve.b+3*u*t*t*curve.c+t*t*t*curve.d;
-    buffer.DrawLine(color,color,0,style,new Colossal.Mathematics.Line3.Segment(last,next),ped?.55f:.18f,default);
+    if(!dashed||(i&1)==1)buffer.DrawLine(color,color,0,style,new Colossal.Mathematics.Line3.Segment(last,next),ped?.55f:.18f,default);
     last=next;
    }
   }

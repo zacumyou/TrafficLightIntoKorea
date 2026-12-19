@@ -30,6 +30,7 @@ public partial class TrafficSignSystem:GameSystemBase {
  private readonly Stopwatch _timer=new Stopwatch();
  private float _nextStatus;private int _processed,_created;private double _lastMs,_maxMs;internal static string Status="";
  internal bool[] MountKinds(Entity parent){var found=new bool[3];if(EntityManager.Exists(parent)&&EntityManager.HasComponent<PrefabRef>(parent))foreach(var mount in _overrides.SignLayout(EntityManager.GetComponentData<PrefabRef>(parent).m_Prefab))if(mount.Kind>=1&&mount.Kind<=3)found[mount.Kind-1]=true;return found;}
+ internal int SignRevision=>_assets.Revision;
  internal string[] AvailableSigns(){var list=new List<string>();foreach(var name in SignRules.Names)if(_assets.Resolve(name,_prefabs,EntityManager)!=Entity.Null)list.Add(name);return list.ToArray();}
  internal void PrepareAssets(){_assets.Prepare(_prefabs,EntityManager);}
  internal void Reload(){_assets.Retry();_startup.Request();foreach(var e in _round){e.Prefab=Entity.Null;Queue(e.Parent);}}
@@ -80,7 +81,8 @@ public partial class TrafficSignSystem:GameSystemBase {
  internal void Clear(){_saving=false;foreach(var e in _round)Release(e);_entries.Clear();_round.Clear();_roadStates.Clear();_roadRound.Clear();_roadsByEdge.Clear();_owners.Clear();_pending.Clear();_queued.Clear();_startup.Reset();_cursor=_visibilityCursor=_phaseCursor=0;}
  protected override void OnUpdate(){using(RuntimeDiagnostics.Measure("TrafficSignSystem.OnUpdate")){if(_saving)return;if(!_ready||Mod.Settings==null||!Mod.Settings.Enabled){if(_round.Count>0)Clear();return;}
   var timer=_timer;timer.Restart();_created=0;_processed=0;
-  if(_lastCatalog!=Catalog.Version||_lastAssets!=_assets.Count){_lastCatalog=Catalog.Version;_lastAssets=_assets.Count;_startup.Request();}
+  _assets.Check(_prefabs,EntityManager);
+  if(_lastCatalog!=Catalog.Version||_lastAssets!=_assets.Revision){_lastCatalog=Catalog.Version;_lastAssets=_assets.Revision;_startup.Request();}
   _startup.Tick(_signals,e=>e,Queue,UnityEngine.Time.realtimeSinceStartup);
   if(!_deleted.IsEmptyIgnoreFilter)using(var deleted=_deleted.ToEntityArray(Allocator.Temp))foreach(var e in deleted)Queue(e);
   if(!_changed.IsEmptyIgnoreFilter)using(var changed=_changed.ToEntityArray(Allocator.Temp))foreach(var e in changed)Queue(e);

@@ -58,8 +58,9 @@
   }
 
   function close() { hideTooltip(); sliderDrag=null;drag=null;activeList=null;if (panel) { panel.remove(); panel = null; } }
-  function clickSound() { engine.trigger('audio.playSound', 'select-item', 1); }
-  function send(value) { clickSound(); engine.trigger(amberMode?'tlkIndividual.amber':'tlkIndividual.choose', value); }
+  function clickSound(key) { engine.trigger('audio.playSound', key || 'select-item', 1); }
+  function send(value, sound) {
+    if(value!=="delete"&&value!=="hideNear"&&value!=="add")clickSound(sound || (value.indexOf("prop:")===0?"select-toggle":value==="close"?"close-panel":"select-item")); engine.trigger(amberMode?'tlkIndividual.amber':'tlkIndividual.choose', value); }
   function bind(button, value) { button.type = 'button'; button.addEventListener('click', function (e) { e.stopPropagation(); send(value); }); }
   function action(parent,label,value,glyph,danger){var names={move:'Relocate',manual:'CursorAdd',copy:'CursorAdd',reset:'Reset',restoreNear:'Eye',delete:'Trash',hideNear:'EyeOff',add:'FarAdd',auto:'FarAuto'},labels={manual:tr('복제 배치'),reset:tr('에셋 자동'),restoreNear:tr('본 위치 표시'),delete:tr('삭제'),hideNear:tr('본 위치 숨김'),add:tr('맞은편 추가'),auto:tr('맞은편 자동')};var b=element('button','tlki-action'+(danger?' tlki-danger':''),'',parent);b.appendChild(uiIcon(names[value]||'Reset'));element('span','tlki-action-label',labels[value]||label,b);tip(b,label);bind(b,value);return b;}
   function place() {if(!panel)return;if(!position)position=[x+18,64];panel.style.maxHeight=Math.max(120,window.innerHeight-144)+'px';var rect=panel.getBoundingClientRect();position[0]=Math.max(8,Math.min(position[0],window.innerWidth-rect.width-8));position[1]=Math.max(8,Math.min(position[1],window.innerHeight-rect.height-8));panel.style.left=position[0]+'px';panel.style.top=position[1]+'px';}
@@ -77,7 +78,7 @@
     var rail=element('div','tlki-slider-rail','',track),fill=element('div','tlki-slider-fill','',rail);element('div','tlki-slider-zero','',rail);var thumb=element('div','tlki-slider-thumb','',rail);
     nudge('Plus',step,tr('한 단계 늘리기'));
     function set(next){value=Math.max(min,Math.min(max,Math.round(next/step)*step));var text=value.toFixed(step<1?1:0);readout.textContent=text+' '+unit;track.setAttribute('aria-valuenow',text);track.setAttribute('aria-valuetext',text+' '+unit);var percent=100*(value-min)/(max-min);fill.style.width=percent+'%';thumb.style.left=percent+'%';}
-    function commit(){model[key]=value;send(command+':'+value.toFixed(step<1?1:0));}
+    function commit(){model[key]=value;send(command+':'+value.toFixed(step<1?1:0),'drag-slider');}
     function move(e){var r=track.getBoundingClientRect();if(r.width>0)set(min+(max-min)*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)));}
     track.addEventListener('mousedown',function(e){if(e.button!==0)return;e.preventDefault();e.stopPropagation();move(e);sliderDrag={move:move,commit:commit};});
     track.addEventListener('keydown',function(e){var n=e.key==='ArrowLeft'||e.key==='ArrowDown'?value-step:e.key==='ArrowRight'||e.key==='ArrowUp'?value+step:e.key==='Home'?min:e.key==='End'?max:null;if(n===null)return;e.preventDefault();e.stopPropagation();set(n);commit();});
@@ -166,7 +167,7 @@
         tile.appendChild(img); element('span', 'tlki-name', assetLabel(name), row); if(selected){var badge=element('span','tlki-current','',row);badge.style.display='flex';badge.style.alignItems='center';var check=document.createElement('img');check.alt='';check.setAttribute('aria-hidden','true');check.style.width='12px';check.style.height='12px';check.style.marginRight='3px';check.style.flexShrink='0';check.src='coui://tlk/Icons/Current.svg';badge.appendChild(check);element('span','',tr('현재 표시'),badge);} bind(row, 'asset:' + name);
       });
       if (!assets.length) { element('div', 'tlki-empty', tr('이 분류에 표시할 에셋이 없습니다. 모드 옵션에서 에셋을 추가하세요.'), list); }
-      {var fold=element('button','tlki-placement-toggle','',signalPanel);fold.type='button';var foldIcon=element('img','tlki-control-icon','',fold);foldIcon.src='coui://tlk/Icons/Chevron.svg';foldIcon.alt='';element('span','',tr('세부 배치'),fold);var controls=element('div','tlki-transform-controls','',signalPanel);function foldState(){fold.setAttribute('aria-expanded',placementOpen?'true':'false');controls.style.display=placementOpen?'block':'none';foldIcon.style.transform=placementOpen?'rotate(90deg)':'rotate(0deg)';}fold.addEventListener('click',function(e){e.stopPropagation();placementOpen=!placementOpen;foldState();place();});foldState();
+      {var fold=element('button','tlki-placement-toggle','',signalPanel);fold.type='button';var foldIcon=element('img','tlki-control-icon','',fold);foldIcon.src='coui://tlk/Icons/Chevron.svg';foldIcon.alt='';element('span','',tr('세부 배치'),fold);var controls=element('div','tlki-transform-controls','',signalPanel);function foldState(){fold.setAttribute('aria-expanded',placementOpen?'true':'false');controls.style.display=placementOpen?'block':'none';foldIcon.style.transform=placementOpen?'rotate(90deg)':'rotate(0deg)';}fold.addEventListener('click',function(e){e.stopPropagation();placementOpen=!placementOpen;clickSound("expand-panel");foldState();place();});foldState();
         transformControl(controls,model,'farOffset',tr('앞뒤 위치'),'m',-3,3,.1,'offset','Move',model.far?tr('원본 쪽으로'):tr('뒤로'),model.far?tr('원본에서 멀리'):tr('앞으로'));
         transformControl(controls,model,'farLateral',tr('좌우 위치'),'m',-3,3,.1,'lateral','Lateral',tr('왼쪽으로'),tr('오른쪽으로'));
         transformControl(controls,model,'farRotation',tr('회전 각도'),tr('도'),model.far?-90:-45,model.far?90:45,1,'rotation','Rotate',tr('왼쪽 회전'),tr('오른쪽 회전'));controls.title=tr('드래그 후 놓으면 적용됩니다. 양옆 버튼으로 미세 조절할 수 있습니다.');

@@ -1,3 +1,4 @@
+using static TrafficLightIntoKorea.KoreanJunctionSystem;
 using Game.Common;using Game.Objects;using Game.Prefabs;using Game.Tools;using Unity.Entities;using Unity.Jobs;using Unity.Mathematics;
 namespace TrafficLightIntoKorea {
 internal static class ManualSignalPlacement {
@@ -38,18 +39,19 @@ public partial class FarSignalSystem {
  }
 }
 public partial class IndividualSignalTool {
- private bool _placing,_moveNear,_canCombine;private IndividualSignalLink _placementLink;private string _placementAsset;private quaternion _placementRotation;
+ private bool _moveAction;private bool _placing,_moveNear,_canCombine;private IndividualSignalLink _placementLink;private string _placementAsset;private quaternion _placementRotation;
  internal void BeginPlacement(IndividualSignalLink link,Entity prefab,string asset,bool move=false){
   CancelPlacement();if(!EntityManager.Exists(link.Source)||!EntityManager.HasComponent<ObjectData>(prefab))return;
   var far=World.GetExistingSystemManaged<FarSignalSystem>();
   _moveNear=move&&!link.Far;_canCombine=!_moveNear&&far.CombinedDisplay(prefab);
   var display=link.Far?far.DisplayFor(link.Source):World.GetExistingSystemManaged<ApproachSignalSystem>().DisplayFor(link.Source);if(!EntityManager.HasComponent<Transform>(display))return;
-  Hover(Entity.Null);_placementLink=link;_placementAsset=asset;_placementRotation=EntityManager.GetComponentData<Transform>(display).m_Rotation;
+  Hover(Entity.Null);_moveAction=move;_placementLink=link;_placementAsset=asset;_placementRotation=EntityManager.GetComponentData<Transform>(display).m_Rotation;
   World.GetOrCreateSystemManaged<ManualSignalPreviewSystem>().Begin(link.Owner,link.Source,prefab,_placementRotation);_placing=true;InitializeRaycast();
  }
  internal void CancelPlacement(){World.GetExistingSystemManaged<ManualSignalPreviewSystem>()?.Cancel();_placing=false;InitializeRaycast();}
  private JobHandle PlacementTick(JobHandle deps){
-  if(cancelAction.WasPressedThisFrame()||!EntityManager.Exists(_placementLink.Source)||EntityManager.HasComponent<Deleted>(_placementLink.Source)||!KoreanJunctionSystem.Selected(EntityManager,_placementLink.Owner)){CancelPlacement();return deps;}
+  if(cancelAction.WasPressedThisFrame()){Sound(Cue.Cancel);CancelPlacement();return deps;}
+  if(!EntityManager.Exists(_placementLink.Source)||EntityManager.HasComponent<Deleted>(_placementLink.Source)||!KoreanJunctionSystem.Selected(EntityManager,_placementLink.Owner)){CancelPlacement();return deps;}
   var origin=EntityManager.GetComponentData<Transform>(_placementLink.Source).m_Position;bool hitFound=GetRaycastResult(out Entity owner,out RaycastHit hit);var point=hit.m_HitPosition;bool valid=hitFound&&ManualSignalPlacement.Valid(origin,point);
   var far=World.GetExistingSystemManaged<FarSignalSystem>();
   var walk=valid&&_canCombine?far.WalkAt(_placementLink.Owner,_placementLink.Source,point,null):Entity.Null;
@@ -62,9 +64,10 @@ public partial class IndividualSignalTool {
   var overlay=World.GetOrCreateSystemManaged<Game.Rendering.OverlayRenderSystem>();var buffer=overlay.GetBuffer(out var dependency);dependency.Complete();var color=valid?new UnityEngine.Color(.2f,.75f,1f,.5f):new UnityEngine.Color(1f,.3f,.25f,.5f);
   for(int i=0;i<96;i++){float a=i*math.PI*2/96,b=(i+.55f)*math.PI*2/96;var p=origin+new float3(math.cos(a)*ManualSignalPlacement.Radius,.15f,math.sin(a)*ManualSignalPlacement.Radius);var q=origin+new float3(math.cos(b)*ManualSignalPlacement.Radius,.15f,math.sin(b)*ManualSignalPlacement.Radius);buffer.DrawLine(color,new Colossal.Mathematics.Line3.Segment(p,q),.15f);}overlay.AddBufferWriter(default);
   World.GetExistingSystemManaged<ManualSignalPreviewSystem>()?.Move(point+new float3(0,Catalog.Lift(_placementAsset),0),valid);
-  if(valid&&applyAction.WasPressedThisFrame()){
+  if(applyAction.WasPressedThisFrame()){
+   if(!valid){Sound(Cue.Fail);return deps;}
    var data=World.GetExistingSystemManaged<IndividualSignalData>();
-   if(_moveNear?data.MoveNear(_placementLink,point,_placementAsset):data.PlaceManual(_placementLink.Owner,_placementLink.Source,point,_placementRotation,_placementAsset,walk!=Entity.Null))CancelPlacement();
+   if(_moveNear?data.MoveNear(_placementLink,point,_placementAsset):data.PlaceManual(_placementLink.Owner,_placementLink.Source,point,_placementRotation,_placementAsset,walk!=Entity.Null)){Sound(_moveAction?Cue.Move:Cue.Place);CancelPlacement();}else Sound(Cue.Fail);
   }return deps;
  }
 }
